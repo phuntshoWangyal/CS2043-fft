@@ -1,6 +1,7 @@
 package team12.fft.model;
 import java.math.BigDecimal;
 
+//Contributing authors are Ian Millican and Phuntsho Wangyal Galay
 public class Money implements Comparable<Money> {
 	
 	private BigDecimal value;
