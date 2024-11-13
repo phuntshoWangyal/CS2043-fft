@@ -26,5 +26,10 @@ public class Money implements Comparable<Money> {
 		sum.add(newVal);
 		return sum.floatValue();
 	}
+	
+	@Override
+	public String toString() {
+		return String.format("$%.2f", value.toString());
+	}
 
 }
