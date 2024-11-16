@@ -28,6 +28,7 @@ public class Main extends Application{
 	Scene scene;
 	StackPane assignPane;
 	Stage secondaryStage;
+	Buyer chosenBuyer = null;
 	
 	// Contributing Authors: Ian Millican
 	@Override
@@ -81,18 +82,40 @@ public class Main extends Application{
 		//
 		// This needs to retrieve all the unassigned transactions and a list of all buyers from the datastore but i don't know how to do that yet
 		// Testing with Strings instead
-		ObservableList<String> transactionList = FXCollections.<String>observableArrayList("11/14/2024, debit of $12","11/13/2024, debit of $100");
-		ObservableList<String> buyerList = FXCollections.<String>observableArrayList("Ian", "Hayden");
+		ObservableList<String> transactionList = FXCollections.<String>observableArrayList("11/14/2024, debit of $12","11/13/2024, debit of $100","11/12/2024, debit of $45",
+				"11/11/2024, debit of $23",
+				"11/10/2024, debit of $150",
+				"11/09/2024, debit of $30",
+				"11/08/2024, debit of $60",
+				"11/07/2024, debit of $200",
+				"11/06/2024, debit of $15",
+				"11/05/2024, debit of $75",
+				"11/04/2024, debit of $90",
+				"11/03/2024, debit of $250"
+				);
 		//
 		// The transactions to be displayed
 		ListView<String> viewedTransactions = new ListView<>(transactionList);
 		viewedTransactions.setOrientation(Orientation.VERTICAL);
 		viewedTransactions.setPrefSize(800, 1200);
-		ComboBox<String> viewedBuyers = new ComboBox<>(buyerList);
-		viewedBuyers.setPrefSize(200, 400);
-		viewedBuyers.setItems(buyerList);
 		
-		VBox vBox = new VBox(newLabel,viewedBuyers,viewedTransactions);
+		// The buyers we can choose from
+		ArrayList<Buyer> lst = new ArrayList<Buyer>();
+		lst.add(new Buyer("Ian"));
+		lst.add(new Buyer("Hayden"));
+		lst.add(new Buyer("Phuntsho"));
+		lst.add(new Buyer("Nyidha"));
+		ObservableList<Buyer> buyerList = FXCollections.observableArrayList(lst);
+		ComboBox<Buyer> viewedBuyers = new ComboBox<>(buyerList);
+		viewedBuyers.setPrefSize(200, 40);
+		viewedBuyers.setItems(buyerList);
+		viewedBuyers.setOnAction(e -> {
+			chosenBuyer = viewedBuyers.getValue();
+			System.out.println(chosenBuyer);
+		});
+		//
+		
+		VBox vBox = new VBox(newLabel,viewedBuyers);
         vBox.setSpacing(10);
         // HashMap to keep track of what's been selected or not
         HashMap<String,Boolean> selectedOrNot = new HashMap<>(); 
@@ -102,6 +125,14 @@ public class Main extends Application{
         }
         // ArrayList to be passed to the method for updating the buyer field in Transaction
         ArrayList<String> toBeAssigned = new ArrayList<String>();
+        // Button for assigning the transactions
+     	Button assignTransactions = new Button("Assign");
+     	assignTransactions.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+     		for(String t : toBeAssigned) {
+     			//t.setBuyer(chosenBuyer);
+     		}
+     	});
+     		//
         //Creating a label for each transaction
         for(String transaction : viewedTransactions.getItems()) {
 			Label transactionLabel = new Label(transaction);
@@ -112,14 +143,19 @@ public class Main extends Application{
 
             // Adding a click event to each label to work with highlighting
             transactionLabel.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                if (selectedOrNot.get(transaction)) {
-                    transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
-                    toBeAssigned.remove(transaction);
-                } else {
-                    transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
-                    toBeAssigned.add(transaction);
-                }
-                System.out.println(toBeAssigned.toString()+"\n");
+            boolean selected = selectedOrNot.get(transaction);
+            if (selected) {
+            	transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
+                toBeAssigned.remove(transaction);
+            } else {
+                transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
+                toBeAssigned.add(transaction);
+            }
+            for(String s : toBeAssigned) {
+            	System.out.println(s);
+            }
+            System.out.println();
+            selectedOrNot.put(transaction, !selected);
             });
             vBox.getChildren().add(transactionLabel);
 		}

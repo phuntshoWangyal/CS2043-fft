@@ -32,5 +32,6 @@ public abstract class Transaction implements Comparable<Transaction>{
 	public int compareTo(Transaction other) {
 		return this.transactionDate.compareTo(other.transactionDate);
 	}
+	public void setBuyer(Buyer buyerIn) {buyer = buyerIn;}
 	public Buyer getBuyer() {return buyer;}
 }

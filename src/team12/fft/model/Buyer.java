@@ -11,9 +11,9 @@ public class Buyer {
 		buyerID = nextID;
 		nextID++;
 	}
-	public String getName() {return name;}
+	public int getID() {return buyerID;}
 	@Override
 	public String toString() {
-		return String.format("Buyer: %s, ID: %d", name,buyerID);
+		return name;
 	}
 }
