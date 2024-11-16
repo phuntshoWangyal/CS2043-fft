@@ -10,12 +10,14 @@ public abstract class Transaction implements Comparable<Transaction>{
 	private LocalDate transactionDate;
 	private String description;
 	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+	private Buyer buyer;
 	
 	public Transaction(String transactionDate2, String description2) {
 		transactionID = nextID;
 		nextID++;
 		transactionDate = LocalDate.parse(transactionDate2,formatter);
 		description = description2;
+		buyer = null;
 	}
 	public LocalDate getDate() {
 		return transactionDate;
@@ -30,4 +32,5 @@ public abstract class Transaction implements Comparable<Transaction>{
 	public int compareTo(Transaction other) {
 		return this.transactionDate.compareTo(other.transactionDate);
 	}
+	public Buyer getBuyer() {return buyer;}
 }

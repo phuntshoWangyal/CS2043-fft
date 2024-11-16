@@ -1,16 +1,22 @@
 package team12.fft.view.builder;
+
 import java.util.ArrayList;
+import javafx.beans.property.StringProperty;
 import team12.fft.model.*;
-//Gui work when assign transaction is selected
+
+// contributing authors Ian Millican
 public class AssigningTransactionModel {
 	
-	private ArrayList<BankTransaction> transactionList = null;
+	private TransactionList transactionList;
+    private StringProperty assigningTransactionProperty;
+    private TransactionRepo transactionRepo;
 	
-	
-	
-	
-	
-	public ArrayList<BankTransaction> getTransactions() {return transactionList;}
-	
+    public AssigningTransactionModel(TransactionRepo transactionRepo) {
+        this.transactionRepo = transactionRepo;
+        this.transactionList = new TransactionList();
+        this.assigningTransactionProperty = new SimpleStringProperty();
+    }
+    
+    
 }
 

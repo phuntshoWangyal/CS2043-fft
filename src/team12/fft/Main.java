@@ -1,30 +1,40 @@
 package team12.fft;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import team12.fft.model.*;
 import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
 import javafx.scene.control.ListView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.control.ComboBox;
 // Contributing Authors: Ian Millican
 public class Main extends Application{
 
-	Label label;
 	GridPane pane;
 	Scene scene;
 	StackPane assignPane;
+	Stage secondaryStage;
 	
 	// Contributing Authors: Ian Millican
 	@Override
 	public void start(Stage primaryStage) {
 		primaryStage.setTitle("Family Financial Tracker");
 		//buttons
-		label = new Label();
+		Label label = new Label();
 		Button assign = new Button("Assign Transactions");
 		Button upload = new Button("Upload Bank Statemnt");
 		Button viewTransactions = new Button("View Transactions");
@@ -55,14 +65,67 @@ public class Main extends Application{
         pane.setPadding(new Insets(10,15,10,15));
 		scene = new Scene(pane, 350, 200);
 		primaryStage.setScene(scene);
+		primaryStage.setWidth(1000);
+		primaryStage.setHeight(800);
 		primaryStage.show();
 	}
 	public void assign() {
-		label.setText("Please Choose transactions to assign");
-		StackPane.setAlignment(label,Pos.TOP_CENTER);
-		scene = new Scene(assignPane, 350, 200);
-		ListView<BankTransaction> listView = new ListView<>();
+		//Creating new window
+		Label newLabel = new Label();
+		newLabel.setText("Please Choose transactions to assign");
+		StackPane.setAlignment(newLabel,Pos.TOP_CENTER);
+        secondaryStage = new Stage();
+        secondaryStage.setTitle("Assigning Transactions");
+		secondaryStage.setWidth(1000);
+		secondaryStage.setHeight(800);
+		//
+		// This needs to retrieve all the unassigned transactions and a list of all buyers from the datastore but i don't know how to do that yet
+		// Testing with Strings instead
+		ObservableList<String> transactionList = FXCollections.<String>observableArrayList("11/14/2024, debit of $12","11/13/2024, debit of $100");
+		ObservableList<String> buyerList = FXCollections.<String>observableArrayList("Ian", "Hayden");
+		//
+		// The transactions to be displayed
+		ListView<String> viewedTransactions = new ListView<>(transactionList);
+		viewedTransactions.setOrientation(Orientation.VERTICAL);
+		viewedTransactions.setPrefSize(800, 1200);
+		ComboBox<String> viewedBuyers = new ComboBox<>(buyerList);
+		viewedBuyers.setPrefSize(200, 400);
+		viewedBuyers.setItems(buyerList);
 		
+		VBox vBox = new VBox(newLabel,viewedBuyers,viewedTransactions);
+        vBox.setSpacing(10);
+        // HashMap to keep track of what's been selected or not
+        HashMap<String,Boolean> selectedOrNot = new HashMap<>(); 
+        for(String transaction : transactionList) {
+        	//Make sure this is transactionID to have the key be unique
+        	selectedOrNot.put(transaction, false);
+        }
+        // ArrayList to be passed to the method for updating the buyer field in Transaction
+        ArrayList<String> toBeAssigned = new ArrayList<String>();
+        //Creating a label for each transaction
+        for(String transaction : viewedTransactions.getItems()) {
+			Label transactionLabel = new Label(transaction);
+            transactionLabel.setFont(new Font(16));
+            transactionLabel.setMinWidth(200);
+            //transactionLabel.setPadding(new javafx.geometry.Insets(10));
+            transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;");
+
+            // Adding a click event to each label to work with highlighting
+            transactionLabel.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+                if (selectedOrNot.get(transaction)) {
+                    transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
+                    toBeAssigned.remove(transaction);
+                } else {
+                    transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
+                    toBeAssigned.add(transaction);
+                }
+                System.out.println(toBeAssigned.toString()+"\n");
+            });
+            vBox.getChildren().add(transactionLabel);
+		}
+		Scene scene = new Scene(vBox, 300, 200);
+        secondaryStage.setScene(scene);
+        secondaryStage.show();
 	}
 	
 	public static void main(String[] args) {
