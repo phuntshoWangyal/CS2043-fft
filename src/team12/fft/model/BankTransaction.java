@@ -7,11 +7,11 @@ public class BankTransaction extends Transaction {
 	private Money credit;
 	private Money balance;
 	
-	public BankTransaction(String transactionDate, String description, String debit, String credit, String balance) {
+	public BankTransaction(String transactionDate, String description, Money credit2, Money debit2, Money balance2) {
 		super(transactionDate, description);
-		this.debit = new Money(debit);
-		this.credit = new Money(credit);
-		this.balance = new Money(balance);
+		this.debit = credit2;
+		this.credit = debit2;
+		this.balance = balance2;
 	}
 	
 	public Money getDebit() {

@@ -29,7 +29,7 @@ public class Money implements Comparable<Money> {
 	
 	@Override
 	public String toString() {
-		return String.format("$%.2f", value.toString());
+		return String.format("$%.2f", value.doubleValue());
 	}
 
 }

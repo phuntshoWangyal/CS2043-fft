@@ -2,6 +2,7 @@ package team12.fft;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import team12.fft.datastore.AbstractReader;
 import team12.fft.model.*;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -10,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -19,6 +21,7 @@ import javafx.geometry.Pos;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.scene.control.ListView;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.control.ComboBox;
 // Contributing Authors: Ian Millican
@@ -29,6 +32,7 @@ public class Main extends Application{
 	StackPane assignPane;
 	Stage secondaryStage;
 	Buyer chosenBuyer = null;
+ 	HashMap<StoredTransaction,Label> labelMap = new HashMap<>();
 	
 	// Contributing Authors: Ian Millican
 	@Override
@@ -71,8 +75,8 @@ public class Main extends Application{
         pane.setPadding(new Insets(10,15,10,15));
 		scene = new Scene(pane, 350, 200);
 		primaryStage.setScene(scene);
-		primaryStage.setWidth(1000);
-		primaryStage.setHeight(800);
+		primaryStage.setWidth(500);
+		primaryStage.setHeight(250);
 		primaryStage.show();
 	}
 	// Contributing Author Ian Millican
@@ -83,65 +87,85 @@ public class Main extends Application{
 		StackPane.setAlignment(newLabel,Pos.TOP_CENTER);
         secondaryStage = new Stage();
         secondaryStage.setTitle("Assigning Transactions");
-		secondaryStage.setWidth(1000);
-		secondaryStage.setHeight(800);
+		secondaryStage.setWidth(500);
+		secondaryStage.setHeight(400);
 		//
 		// This needs to retrieve all the unassigned transactions and a list of all buyers from the datastore but i don't know how to do that yet
 		// Testing with Strings instead
-		ObservableList<String> transactionList = FXCollections.<String>observableArrayList("11/14/2024, debit of $12","11/13/2024, debit of $100","11/12/2024, debit of $45",
-				"11/11/2024, debit of $23",
-				"11/10/2024, debit of $150",
-				"11/09/2024, debit of $30",
-				"11/08/2024, debit of $60",
-				"11/07/2024, debit of $200",
-				"11/06/2024, debit of $15",
-				"11/05/2024, debit of $75",
-				"11/04/2024, debit of $90",
-				"11/03/2024, debit of $250"
-				);
+		
+		ArrayList<StoredTransaction> lst = new ArrayList<StoredTransaction>();
+		lst.add(new StoredTransaction("10/18/1999","Gas",new Money("90.00")));
+		lst.add(new StoredTransaction("10/17/1999","Bowling",new Money("75.00")));
+		lst.add(new StoredTransaction("10/20/1999","Grocery",new Money("100.00")));
+		lst.add(new StoredTransaction("10/29/1999","Insurance",new Money("130.00")));
+//		AbstractReader reader = null;
+//		UnassignedTransactionRepo repo = new UnassignedTransactionRepo(reader);
+//		repo.load();
+		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(lst);//repo.getList());
 		//
 		// The transactions to be displayed
-		ListView<String> viewedTransactions = new ListView<>(transactionList);
+		ListView<StoredTransaction> viewedTransactions = new ListView<>(transactionList);
 		viewedTransactions.setOrientation(Orientation.VERTICAL);
 		viewedTransactions.setPrefSize(800, 1200);
 		
 		// The buyers we can choose from
-		ArrayList<Buyer> lst = new ArrayList<Buyer>();
-		lst.add(new Buyer("Ian"));
-		lst.add(new Buyer("Hayden"));
-		lst.add(new Buyer("Phuntsho"));
-		lst.add(new Buyer("Nyidha"));
-		ObservableList<Buyer> buyerList = FXCollections.observableArrayList(lst);
+//		BuyerRepo buyerRepo = new BuyerRepo(reader);
+//		buyerRepo.load();
+		
+		ArrayList<Buyer> buyerLst = new ArrayList<Buyer>();//buyerRepo.getList();
+		buyerLst.add(new Buyer("Ian"));
+		buyerLst.add(new Buyer("Hayden"));
+		buyerLst.add(new Buyer("Phuntsho"));
+		buyerLst.add(new Buyer("Nyidha"));
+		ObservableList<Buyer> buyerList = FXCollections.observableArrayList(buyerLst);
 		ComboBox<Buyer> viewedBuyers = new ComboBox<>(buyerList);
 		viewedBuyers.setPrefSize(200, 40);
 		viewedBuyers.setItems(buyerList);
 		viewedBuyers.setOnAction(e -> {
 			chosenBuyer = viewedBuyers.getValue();
-			System.out.println(chosenBuyer);
 		});
 		//
-		
-		VBox vBox = new VBox(newLabel,viewedBuyers);
-        vBox.setSpacing(10);
+	
         // HashMap to keep track of what's been selected or not
-        HashMap<String,Boolean> selectedOrNot = new HashMap<>(); 
-        for(String transaction : transactionList) {
+        HashMap<StoredTransaction,Boolean> selectedOrNot = new HashMap<>(); 
+        for(StoredTransaction transaction : transactionList) {
         	//Make sure this is transactionID to have the key be unique
         	selectedOrNot.put(transaction, false);
         }
         // ArrayList to be passed to the method for updating the buyer field in Transaction
-        ArrayList<String> toBeAssigned = new ArrayList<String>();
-        // Button for assigning the transactions
+        ArrayList<StoredTransaction> toBeAssigned = new ArrayList<StoredTransaction>();
+        HBox topRow = new HBox(viewedBuyers);
+     	topRow.setSpacing(10);
+		VBox vbox = new VBox(newLabel,topRow);
+		vbox.setSpacing(10);
+        // Button for assigning the transactions button to return to main menu
      	Button assignTransactions = new Button("Assign");
+		assignTransactions.setPrefSize(100, 40);
      	assignTransactions.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-     		for(String t : toBeAssigned) {
-     			//t.setBuyer(chosenBuyer);
+     		if(chosenBuyer == null) {
+     			newLabel.setText("Please Choose a buyer");
+     		} else {
+     			for(StoredTransaction t : toBeAssigned) {
+     				t.setBuyer(chosenBuyer);
+     			}
+     			viewedTransactions.getItems().removeAll(toBeAssigned);
+     			for(StoredTransaction t : toBeAssigned) {
+         			vbox.getChildren().remove(labelMap.get(t));
+     				selectedOrNot.remove(t);
+     				labelMap.remove(t);
+     			}
+     			
      		}
      	});
+     	Button exit = new Button("Return to main menu");
+		assignTransactions.setPrefSize(100, 40);
+     	exit.setOnAction( e -> secondaryStage.close());
      		//
+     	topRow.getChildren().addAll(assignTransactions, exit);
         //Creating a label for each transaction
-        for(String transaction : viewedTransactions.getItems()) {
-			Label transactionLabel = new Label(transaction);
+        for(StoredTransaction transaction : viewedTransactions.getItems()) {
+			Label transactionLabel = new Label(transaction.toString());
+			labelMap.put(transaction, transactionLabel);
             transactionLabel.setFont(new Font(16));
             transactionLabel.setMinWidth(200);
             //transactionLabel.setPadding(new javafx.geometry.Insets(10));
@@ -157,15 +181,14 @@ public class Main extends Application{
                 transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
                 toBeAssigned.add(transaction);
             }
-            for(String s : toBeAssigned) {
-            	System.out.println(s);
-            }
-            System.out.println();
             selectedOrNot.put(transaction, !selected);
             });
-            vBox.getChildren().add(transactionLabel);
+            vbox.getChildren().add(transactionLabel);
 		}
-		Scene scene = new Scene(vBox, 300, 200);
+        ScrollPane pane = new ScrollPane();
+		pane.setContent(vbox);
+        pane.setFitToWidth(true);
+		Scene scene = new Scene(pane, 300, 200);
         secondaryStage.setScene(scene);
         secondaryStage.show();
 	}
