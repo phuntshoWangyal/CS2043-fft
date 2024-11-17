@@ -33,6 +33,11 @@ public class Main extends Application{
 	// Contributing Authors: Ian Millican
 	@Override
 	public void start(Stage primaryStage) {
+		// Initialize buyer, storedTransaction, Category
+		//
+		//
+		//
+		//
 		primaryStage.setTitle("Family Financial Tracker");
 		//buttons
 		Label label = new Label();
@@ -70,6 +75,7 @@ public class Main extends Application{
 		primaryStage.setHeight(800);
 		primaryStage.show();
 	}
+	// Contributing Author Ian Millican
 	public void assign() {
 		//Creating new window
 		Label newLabel = new Label();
