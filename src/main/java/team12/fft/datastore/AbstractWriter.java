@@ -1,7 +1,5 @@
 package team12.fft.datastore;
 
-import java.io.IOException;
-
 //Contributing authors: Hayden Lees
 
 public abstract class AbstractWriter {
