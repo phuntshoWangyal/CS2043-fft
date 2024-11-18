@@ -14,6 +14,7 @@ public class CategoryWorker {
 		try {
 			while(reader.remainingQty() > 0) {
 				list.add(reader.getNext());
+				Category.incrementNextID();
 			}
 			wasStarted = true;
 		} catch (Exception e) {
@@ -31,7 +32,7 @@ public class CategoryWorker {
 		}
 	}
 	
-	public ArrayList<Category> getList() {
+	public static ArrayList<Category> getList() {
 		return list;
 	}
 }

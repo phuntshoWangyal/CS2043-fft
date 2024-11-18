@@ -30,7 +30,7 @@ public class BankTransactionWorker {
 		}
 	}
 	
-	public ArrayList<BankTransaction> getList(int getFlags) {
+	public static ArrayList<BankTransaction> getList() {
 		return list; 
 	}
 	

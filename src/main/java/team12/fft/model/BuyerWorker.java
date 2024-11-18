@@ -31,7 +31,7 @@ public class BuyerWorker {
 		}
 	}
 	
-	public ArrayList<Buyer> getList() {
+	public static ArrayList<Buyer> getList() {
 		return list;
 	}
 }

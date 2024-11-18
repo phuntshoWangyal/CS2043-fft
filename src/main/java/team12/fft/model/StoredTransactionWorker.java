@@ -30,7 +30,7 @@ public class StoredTransactionWorker {
 		}
 	}
 	
-	public ArrayList<StoredTransaction> getList(int getFlags) {
+	public static ArrayList<StoredTransaction> getList(int getFlags) {
 		ArrayList<StoredTransaction> ret = new ArrayList<StoredTransaction>();
 		switch (getFlags) {
 		case 1: //StoredTransactions with Unassigned buyer
