@@ -94,16 +94,37 @@ public class Main extends Application{
 		// Testing with Strings instead
 		
 		ArrayList<StoredTransaction> lst = new ArrayList<StoredTransaction>();
+		//ChatGPT generated 20 of these entries (I wanted to make sure it would Scroll if we had too many to fit)
 		lst.add(new StoredTransaction("10/18/1999","Gas",new Money("90.00")));
 		lst.add(new StoredTransaction("10/17/1999","Bowling",new Money("75.00")));
 		lst.add(new StoredTransaction("10/20/1999","Grocery",new Money("100.00")));
 		lst.add(new StoredTransaction("10/29/1999","Insurance",new Money("130.00")));
-//		AbstractReader reader = null;
-//		UnassignedTransactionRepo repo = new UnassignedTransactionRepo(reader);
-//		repo.load();
-		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(lst);//repo.getList());
+		lst.add(new StoredTransaction("10/21/1999", "Dining", new Money("45.50")));
+		lst.add(new StoredTransaction("10/22/1999", "Coffee", new Money("15.75")));
+		lst.add(new StoredTransaction("10/23/1999", "Movie", new Money("20.00")));
+		lst.add(new StoredTransaction("10/24/1999", "Parking", new Money("10.00")));
+		lst.add(new StoredTransaction("10/25/1999", "Books", new Money("60.00")));
+		lst.add(new StoredTransaction("10/26/1999", "Gym", new Money("35.00")));
+		lst.add(new StoredTransaction("10/27/1999", "Clothing", new Money("120.00")));
+		lst.add(new StoredTransaction("10/28/1999", "Electronics", new Money("250.00")));
+		lst.add(new StoredTransaction("10/30/1999", "Pharmacy", new Money("30.00")));
+		lst.add(new StoredTransaction("10/31/1999", "Subscription", new Money("15.00")));
+		lst.add(new StoredTransaction("11/01/1999", "Pet Supplies", new Money("50.00")));
+		lst.add(new StoredTransaction("11/02/1999", "Utilities", new Money("110.00")));
+		lst.add(new StoredTransaction("11/03/1999", "Concert", new Money("75.00")));
+		lst.add(new StoredTransaction("11/04/1999", "Taxi", new Money("25.00")));
+		lst.add(new StoredTransaction("11/05/1999", "Lunch", new Money("30.00")));
+		lst.add(new StoredTransaction("11/06/1999", "Hardware", new Money("85.00")));
+		lst.add(new StoredTransaction("11/07/1999", "Software", new Money("150.00")));
+		lst.add(new StoredTransaction("11/08/1999", "Donations", new Money("40.00")));
+		lst.add(new StoredTransaction("11/09/1999", "Spa", new Money("95.00")));
+		lst.add(new StoredTransaction("11/10/1999", "Music", new Money("20.00")));
+
+
 		//
-		// The transactions to be displayed
+		// The transactions to be displayed		
+		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(lst);
+		//ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
 		ListView<StoredTransaction> viewedTransactions = new ListView<>(transactionList);
 		viewedTransactions.setOrientation(Orientation.VERTICAL);
 		viewedTransactions.setPrefSize(800, 1200);
@@ -136,7 +157,7 @@ public class Main extends Application{
         ArrayList<StoredTransaction> toBeAssigned = new ArrayList<StoredTransaction>();
         HBox topRow = new HBox(viewedBuyers);
      	topRow.setSpacing(10);
-		VBox vbox = new VBox(newLabel,topRow);
+		VBox vbox = new VBox();
 		vbox.setSpacing(10);
         // Button for assigning the transactions button to return to main menu
      	Button assignTransactions = new Button("Assign");
@@ -148,7 +169,6 @@ public class Main extends Application{
      			for(StoredTransaction t : toBeAssigned) {
      				t.setBuyer(chosenBuyer);
      			}
-     			viewedTransactions.getItems().removeAll(toBeAssigned);
      			for(StoredTransaction t : toBeAssigned) {
          			vbox.getChildren().remove(labelMap.get(t));
      				selectedOrNot.remove(t);
@@ -159,7 +179,7 @@ public class Main extends Application{
      	});
      	Button exit = new Button("Return to main menu");
 		assignTransactions.setPrefSize(100, 40);
-     	exit.setOnAction( e -> secondaryStage.close());
+     	exit.setOnAction(e -> secondaryStage.close());
      		//
      	topRow.getChildren().addAll(assignTransactions, exit);
         //Creating a label for each transaction
@@ -188,7 +208,9 @@ public class Main extends Application{
         ScrollPane pane = new ScrollPane();
 		pane.setContent(vbox);
         pane.setFitToWidth(true);
-		Scene scene = new Scene(pane, 300, 200);
+        VBox vBoxFinal = new VBox(newLabel,topRow,pane);
+        vBoxFinal.setSpacing(10);
+		Scene scene = new Scene(vBoxFinal, 300, 200);
         secondaryStage.setScene(scene);
         secondaryStage.show();
 	}
