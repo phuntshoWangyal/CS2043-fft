@@ -27,7 +27,6 @@ import javafx.scene.control.ComboBox;
 // Contributing Authors: Ian Millican
 public class Main extends Application{
 
-	GridPane pane;
 	Scene scene;
 	StackPane assignPane;
 	Stage secondaryStage;
@@ -51,6 +50,7 @@ public class Main extends Application{
 		Button viewLedger = new Button("View Ledger");
 		
 		assign.setOnAction(e->assign());
+		viewTransactions.setOnAction(e->viewTransactions());
 		
 		viewTransactions.setMaxWidth(Double.MAX_VALUE);
         upload.setMaxWidth(Double.MAX_VALUE);
@@ -62,7 +62,7 @@ public class Main extends Application{
         viewLedger.setMaxHeight(Double.MAX_VALUE);
         
 		label.setText("Welcome to the Family Financial Tracker!\nWhat would you like to do?");
-		pane = new GridPane();
+		GridPane pane = new GridPane();
 		pane.setHgap(10);
         pane.setVgap(10);
         pane.add(label, 0, 0,4,2);
@@ -95,36 +95,10 @@ public class Main extends Application{
 		
 		ArrayList<StoredTransaction> lst = new ArrayList<StoredTransaction>();
 		//ChatGPT generated 20 of these entries (I wanted to make sure it would Scroll if we had too many to fit)
-		lst.add(new StoredTransaction("10/18/1999","Gas",new Money("90.00")));
-		lst.add(new StoredTransaction("10/17/1999","Bowling",new Money("75.00")));
-		lst.add(new StoredTransaction("10/20/1999","Grocery",new Money("100.00")));
-		lst.add(new StoredTransaction("10/29/1999","Insurance",new Money("130.00")));
-		lst.add(new StoredTransaction("10/21/1999", "Dining", new Money("45.50")));
-		lst.add(new StoredTransaction("10/22/1999", "Coffee", new Money("15.75")));
-		lst.add(new StoredTransaction("10/23/1999", "Movie", new Money("20.00")));
-		lst.add(new StoredTransaction("10/24/1999", "Parking", new Money("10.00")));
-		lst.add(new StoredTransaction("10/25/1999", "Books", new Money("60.00")));
-		lst.add(new StoredTransaction("10/26/1999", "Gym", new Money("35.00")));
-		lst.add(new StoredTransaction("10/27/1999", "Clothing", new Money("120.00")));
-		lst.add(new StoredTransaction("10/28/1999", "Electronics", new Money("250.00")));
-		lst.add(new StoredTransaction("10/30/1999", "Pharmacy", new Money("30.00")));
-		lst.add(new StoredTransaction("10/31/1999", "Subscription", new Money("15.00")));
-		lst.add(new StoredTransaction("11/01/1999", "Pet Supplies", new Money("50.00")));
-		lst.add(new StoredTransaction("11/02/1999", "Utilities", new Money("110.00")));
-		lst.add(new StoredTransaction("11/03/1999", "Concert", new Money("75.00")));
-		lst.add(new StoredTransaction("11/04/1999", "Taxi", new Money("25.00")));
-		lst.add(new StoredTransaction("11/05/1999", "Lunch", new Money("30.00")));
-		lst.add(new StoredTransaction("11/06/1999", "Hardware", new Money("85.00")));
-		lst.add(new StoredTransaction("11/07/1999", "Software", new Money("150.00")));
-		lst.add(new StoredTransaction("11/08/1999", "Donations", new Money("40.00")));
-		lst.add(new StoredTransaction("11/09/1999", "Spa", new Money("95.00")));
-		lst.add(new StoredTransaction("11/10/1999", "Music", new Money("20.00")));
-
-
 		//
 		// The transactions to be displayed		
-		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(lst);
-		//ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
+		//ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(lst);
+		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
 		ListView<StoredTransaction> viewedTransactions = new ListView<>(transactionList);
 		viewedTransactions.setOrientation(Orientation.VERTICAL);
 		viewedTransactions.setPrefSize(800, 1200);
@@ -212,6 +186,27 @@ public class Main extends Application{
         vBoxFinal.setSpacing(10);
 		Scene scene = new Scene(vBoxFinal, 300, 200);
         secondaryStage.setScene(scene);
+        secondaryStage.show();
+	}
+	// Contributing Author: Ian Millican
+	public void viewTransactions() {
+		Stage secondaryStage = new Stage();
+		Label topLabel = new Label("Here are the current Transactions on your bank statement");
+		GridPane pane = new GridPane();
+		pane.setHgap(10);
+        pane.setVgap(10);
+        //Position is col,row
+        pane.add(new Label("Date"),0, 0);
+        pane.add(new Label("Description"),1, 0);
+        pane.add(new Label("Credit"),2, 0);
+        pane.add(new Label("Debit"),3, 0);
+        pane.add(new Label("Buyer"),4, 0);
+        VBox vbox = new VBox(topLabel, pane);
+        GridPane.setHalignment(topLabel, HPos.CENTER);
+        Scene scene = new Scene(vbox);
+        secondaryStage.setScene(scene);
+        secondaryStage.setHeight(250);
+        secondaryStage.setWidth(500);
         secondaryStage.show();
 	}
 	
