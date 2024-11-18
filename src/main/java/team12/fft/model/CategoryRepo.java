@@ -14,6 +14,7 @@ public class CategoryRepo {
 		this.reader = reader;
 	}
 
+	//Contributing authors: Hayden Lees
 	public ArrayList<Category> getList() {
 		return list;
 	}
@@ -36,7 +37,7 @@ public class CategoryRepo {
 					keywords.add(part);
 				}
 			} else {
-				continue; //Figure this out
+				continue;
 			}
 			try {
 				Category newCategory = new Category(keywords, title);

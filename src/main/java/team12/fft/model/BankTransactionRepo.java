@@ -14,7 +14,7 @@ public class BankTransactionRepo {
 		this.reader = reader;
 	}
 	
-	//Should Load return the list or are we fine with this
+	//Contributing authors: Hayden Lees
 	public ArrayList<BankTransaction> getList() {
 		return transactionList;
 	}
@@ -40,7 +40,7 @@ public class BankTransactionRepo {
 				debit = (parts[3] == "") ? null: new Money(parts[3]);
 				balance = new Money(parts[4]);
 			} else {
-				continue; //Figure this out (may not be necessary for BankTransaction)
+				continue;
 			}
 			BankTransaction newTransaction = new BankTransaction(date, desc, credit, debit, balance);
 			transactionList.add(newTransaction);

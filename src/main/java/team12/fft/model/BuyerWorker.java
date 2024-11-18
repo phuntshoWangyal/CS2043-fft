@@ -6,10 +6,12 @@ import java.util.ArrayList;
 import team12.fft.datastore.ObjectReader;
 import team12.fft.datastore.ObjectWriter;
 
+//Contributing authors: Hayden Lees
 public class BuyerWorker {
 	private static ArrayList<Buyer> list = new ArrayList<Buyer>();
 	private static boolean wasStarted = false;
 	
+	//Contributing authors: Hayden Lees
 	public static void readIn(ObjectReader<Buyer> reader) {
 		if (wasStarted) {return;}
 		try {
@@ -25,6 +27,7 @@ public class BuyerWorker {
 		}
 	}
 
+	//Contributing authors: Hayden Lees
 	public static void writeOut(ObjectWriter<Buyer> writer) {
 		try {
 			for (Buyer t : list) {
@@ -35,6 +38,7 @@ public class BuyerWorker {
 		}
 	}
 	
+	//Contributing authors: Hayden Lees
 	public static ArrayList<Buyer> getList() {
 		return list;
 	}

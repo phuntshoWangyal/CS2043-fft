@@ -14,6 +14,7 @@ public class BuyerRepo {
 		this.reader = reader;
 	}
 	
+	//Contributing authors: Hayden Lees
 	public ArrayList<Buyer> getList() {
 		return list;
 	}
