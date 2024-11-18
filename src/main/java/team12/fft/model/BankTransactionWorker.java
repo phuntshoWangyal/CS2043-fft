@@ -1,5 +1,6 @@
 package team12.fft.model;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import team12.fft.datastore.ObjectReader;
 import team12.fft.datastore.ObjectWriter;
@@ -11,11 +12,14 @@ public class BankTransactionWorker {
 	public static void readIn(ObjectReader<BankTransaction> reader) {
 		if (wasStarted) {return;}
 		try {
-			while(reader.remainingQty() > 0) {
+			while(true) {
 				list.add(reader.getNext());
+				BankTransaction.incrementNextID();
 			}
+		} catch (IOException e) { //expected
 			wasStarted = true;
-		} catch (Exception e) {
+			return;
+		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
 	}

@@ -1,5 +1,6 @@
 package team12.fft.model;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import team12.fft.datastore.ObjectReader;
@@ -12,14 +13,16 @@ public class CategoryWorker {
 	public static void readIn(ObjectReader<Category> reader) {
 		if (wasStarted) {return;}
 		try {
-			while(reader.remainingQty() > 0) {
+			while(true) {
 				list.add(reader.getNext());
 				Category.incrementNextID();
 			}
+		} catch (IOException e) { //expected when the while reaches end of file
 			wasStarted = true;
-		} catch (Exception e) {
+			return;
+		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
-		}
+		} 
 	}
 
 	public static void writeOut(ObjectWriter<Category> writer) {
