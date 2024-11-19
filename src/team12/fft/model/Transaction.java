@@ -34,4 +34,7 @@ public abstract class Transaction implements Comparable<Transaction>{
 	}
 	public void setBuyer(Buyer buyerIn) {buyer = buyerIn;}
 	public Buyer getBuyer() {return buyer;}
+	public static void incrementNextID() {
+		nextID++;
+	}
 }

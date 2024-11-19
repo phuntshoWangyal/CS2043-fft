@@ -16,4 +16,7 @@ public class Buyer {
 	public String toString() {
 		return name;
 	}
+	public static void incrementNextID() {
+		nextID++;
+	}
 }

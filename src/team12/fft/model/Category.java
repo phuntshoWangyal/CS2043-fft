@@ -63,6 +63,10 @@ public class Category implements Serializable{
 	public String toString() {
 		return String.format("%s: %s", categoryTitle, keywords);
 	}
+
+	public static void incrementNextID() {
+		nextID++;
+	}
 	
 	
 	

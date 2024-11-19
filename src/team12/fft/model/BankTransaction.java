@@ -23,5 +23,4 @@ public class BankTransaction extends Transaction {
 	public Money getBalance() {
 		return balance;
 	}
-	
 }

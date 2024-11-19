@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import team12.fft.datastore.AbstractReader;
+import team12.fft.datastore.ObjectReader;
 import team12.fft.model.*;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -33,18 +34,16 @@ public class Main extends Application{
 	Stage secondaryStage;
 	Buyer chosenBuyer = null;
  	HashMap<StoredTransaction,Label> labelMap = new HashMap<>();
+ 	
 	
 	// Contributing Authors: Ian Millican
 	@Override
 	public void start(Stage primaryStage) {
-		// Initialize buyer, storedTransaction, Category
-		//
-		//
-		//
-		//
+		//Load any saved data from previous uses
+		initialize();
 		primaryStage.setTitle("Family Financial Tracker");
-		//buttons
 		Label label = new Label();
+		//buttons
 		Button assign = new Button("Assign Transactions");
 		Button upload = new Button("Upload Bank Statemnt");
 		Button viewTransactions = new Button("View Transactions");
@@ -92,52 +91,13 @@ public class Main extends Application{
 		//
 		// This needs to retrieve all the unassigned transactions and a list of all buyers from the datastore but i don't know how to do that yet
 		// Testing with Strings instead
-		
-		ArrayList<StoredTransaction> lst = new ArrayList<StoredTransaction>();
-		//ChatGPT generated 20 of these entries (I wanted to make sure it would Scroll if we had too many to fit)
-		lst.add(new StoredTransaction("10/18/1999","Gas",new Money("90.00")));
-		lst.add(new StoredTransaction("10/17/1999","Bowling",new Money("75.00")));
-		lst.add(new StoredTransaction("10/20/1999","Grocery",new Money("100.00")));
-		lst.add(new StoredTransaction("10/29/1999","Insurance",new Money("130.00")));
-		lst.add(new StoredTransaction("10/21/1999", "Dining", new Money("45.50")));
-		lst.add(new StoredTransaction("10/22/1999", "Coffee", new Money("15.75")));
-		lst.add(new StoredTransaction("10/23/1999", "Movie", new Money("20.00")));
-		lst.add(new StoredTransaction("10/24/1999", "Parking", new Money("10.00")));
-		lst.add(new StoredTransaction("10/25/1999", "Books", new Money("60.00")));
-		lst.add(new StoredTransaction("10/26/1999", "Gym", new Money("35.00")));
-		lst.add(new StoredTransaction("10/27/1999", "Clothing", new Money("120.00")));
-		lst.add(new StoredTransaction("10/28/1999", "Electronics", new Money("250.00")));
-		lst.add(new StoredTransaction("10/30/1999", "Pharmacy", new Money("30.00")));
-		lst.add(new StoredTransaction("10/31/1999", "Subscription", new Money("15.00")));
-		lst.add(new StoredTransaction("11/01/1999", "Pet Supplies", new Money("50.00")));
-		lst.add(new StoredTransaction("11/02/1999", "Utilities", new Money("110.00")));
-		lst.add(new StoredTransaction("11/03/1999", "Concert", new Money("75.00")));
-		lst.add(new StoredTransaction("11/04/1999", "Taxi", new Money("25.00")));
-		lst.add(new StoredTransaction("11/05/1999", "Lunch", new Money("30.00")));
-		lst.add(new StoredTransaction("11/06/1999", "Hardware", new Money("85.00")));
-		lst.add(new StoredTransaction("11/07/1999", "Software", new Money("150.00")));
-		lst.add(new StoredTransaction("11/08/1999", "Donations", new Money("40.00")));
-		lst.add(new StoredTransaction("11/09/1999", "Spa", new Money("95.00")));
-		lst.add(new StoredTransaction("11/10/1999", "Music", new Money("20.00")));
-
-
-		//
-		// The transactions to be displayed		
-		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(lst);
-		//ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
+		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
 		ListView<StoredTransaction> viewedTransactions = new ListView<>(transactionList);
 		viewedTransactions.setOrientation(Orientation.VERTICAL);
 		viewedTransactions.setPrefSize(800, 1200);
 		
 		// The buyers we can choose from
-//		BuyerRepo buyerRepo = new BuyerRepo(reader);
-//		buyerRepo.load();
-		
-		ArrayList<Buyer> buyerLst = new ArrayList<Buyer>();//buyerRepo.getList();
-		buyerLst.add(new Buyer("Ian"));
-		buyerLst.add(new Buyer("Hayden"));
-		buyerLst.add(new Buyer("Phuntsho"));
-		buyerLst.add(new Buyer("Nyidha"));
+		ArrayList<Buyer> buyerLst = BuyerWorker.getList();
 		ObservableList<Buyer> buyerList = FXCollections.observableArrayList(buyerLst);
 		ComboBox<Buyer> viewedBuyers = new ComboBox<>(buyerList);
 		viewedBuyers.setPrefSize(200, 40);
@@ -218,5 +178,36 @@ public class Main extends Application{
 	public static void main(String[] args) {
 		launch(args);
 	}
-
+	
+	private void initialize() {
+		try {
+			ObjectReader<Buyer> buyerReader = new ObjectReader<Buyer>("BuyerObjects.obj");
+			BuyerWorker.readIn(buyerReader);
+			buyerReader.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		try {
+			ObjectReader<StoredTransaction> storedTransactionReader = new ObjectReader<StoredTransaction>("StoredTransactionObjects.obj");
+			StoredTransactionWorker.readIn(storedTransactionReader);
+			storedTransactionReader.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		try {
+			ObjectReader<BankTransaction> bankTransactionReader = new ObjectReader<BankTransaction>("BankTransactionObjects.obj");
+			BankTransactionWorker.readIn(bankTransactionReader);
+			bankTransactionReader.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		try {
+			ObjectReader<Category> categoryReader = new ObjectReader<Category>("CategoryObjects.obj");
+			CategoryWorker.readIn(categoryReader);
+			categoryReader.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
 }
