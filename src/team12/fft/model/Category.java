@@ -64,6 +64,9 @@ public class Category implements Serializable{
 		return String.format("%s: %s", categoryTitle, keywords);
 	}
 	
-	
+	//Contributing Authors: Ian Millican
+	public static void incrementNextID() {
+		nextID++;
+	}
 	
 }
