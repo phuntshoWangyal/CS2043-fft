@@ -1,35 +1,47 @@
 package team12.fft.model;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import team12.fft.datastore.ObjectReader;
 import team12.fft.datastore.ObjectWriter;
-// Contributing Author Hayden Lees
+
+//Contributing authors: Hayden Lees
+
 public class StoredTransactionWorker {
 	private static ArrayList<StoredTransaction> list = new ArrayList<StoredTransaction>();
 	private static boolean wasStarted = false;
+	private static boolean upToDate = false;
 	
+	//Contributing authors: Hayden Lees
 	public static void readIn(ObjectReader<StoredTransaction> reader) {
 		if (wasStarted) {return;}
 		try {
-			while(reader.remainingQty() > 0) {
+			while(true) {
 				list.add(reader.getNext());
+				StoredTransaction.incrementNextID();
 			}
+		} catch (IOException e) { //expected
 			wasStarted = true;
-		} catch (Exception e) {
+			upToDate = true;
+			return;
+		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
 	}
 
+	//Contributing authors: Hayden Lees
 	public static void writeOut(ObjectWriter<StoredTransaction> writer) {
 		try {
 			for (StoredTransaction t : list) {
 				writer.writeThis(t);
 			}
+			upToDate = true;
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 	
+	//Contributing authors: Hayden Lees
 	public static ArrayList<StoredTransaction> getList(int getFlags) {
 		ArrayList<StoredTransaction> ret = new ArrayList<StoredTransaction>();
 		switch (getFlags) {
@@ -52,8 +64,15 @@ public class StoredTransactionWorker {
 		}
 	}
 	
-	public static void updateList() {
-		//TO DO maybe? idk since we give pointers if we modify the object in the model it should change here
+	//Contributing authors: Hayden Lees
+	public static void addToList(StoredTransaction newTransaction) {
+		list.add(newTransaction);
+		upToDate  = false;
+	}
+	
+	//Contributing authors: Hayden Lees
+	public static boolean getStatus() {
+		return upToDate;
 	}
 
 }

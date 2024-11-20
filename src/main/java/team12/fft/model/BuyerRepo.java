@@ -5,20 +5,21 @@ import team12.fft.datastore.AbstractReader;
 
 //Contributing authors: Hayden Lees
 
-public class BuyerRepo extends Repo {
+public class BuyerRepo {
 	private ArrayList<Buyer> list;
+	private AbstractReader reader;
+	
 	//Contributing authors: Hayden Lees
 	public BuyerRepo(AbstractReader reader) {
-		super(reader);
-		list = null;
+		this.reader = reader;
 	}
 	
+	//Contributing authors: Hayden Lees
 	public ArrayList<Buyer> getList() {
 		return list;
 	}
 
 	//Contributing authors: Hayden Lees
-	@Override
 	public void load() {
 		if (!reader.open()) {
 			return;

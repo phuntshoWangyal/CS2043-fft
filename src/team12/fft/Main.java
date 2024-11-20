@@ -49,26 +49,26 @@ public class Main extends Application{
 		assign.setOnAction(e->assign());
 		
 		viewTransactions.setMaxWidth(Double.MAX_VALUE);
-        upload.setMaxWidth(Double.MAX_VALUE);
-        assign.setMaxWidth(Double.MAX_VALUE);
-        viewLedger.setMaxWidth(Double.MAX_VALUE);
-        viewTransactions.setMaxHeight(Double.MAX_VALUE);
-        upload.setMaxHeight(Double.MAX_VALUE);
-        assign.setMaxHeight(Double.MAX_VALUE);
-        viewLedger.setMaxHeight(Double.MAX_VALUE);
+        	upload.setMaxWidth(Double.MAX_VALUE);
+        	assign.setMaxWidth(Double.MAX_VALUE);
+        	viewLedger.setMaxWidth(Double.MAX_VALUE);
+        	viewTransactions.setMaxHeight(Double.MAX_VALUE);
+        	upload.setMaxHeight(Double.MAX_VALUE);
+        	assign.setMaxHeight(Double.MAX_VALUE);
+        	viewLedger.setMaxHeight(Double.MAX_VALUE);
         
 		label.setText("Welcome to the Family Financial Tracker!\nWhat would you like to do?");
 		pane = new GridPane();
 		pane.setHgap(10);
-        pane.setVgap(10);
-        pane.add(label, 0, 0,4,2);
-        GridPane.setHalignment(label, HPos.CENTER);
-        // Position is column, row
-        pane.add(assign,0,2);
-        pane.add(upload,1,2);
-        pane.add(viewTransactions,0,3);
-        pane.add(viewLedger,1,3);
-        pane.setPadding(new Insets(10,15,10,15));
+        	pane.setVgap(10);
+        	pane.add(label, 0, 0,4,2);
+        	GridPane.setHalignment(label, HPos.CENTER);
+       		// Position is column, row
+        	pane.add(assign,0,2);
+        	pane.add(upload,1,2);
+        	pane.add(viewTransactions,0,3);
+        	pane.add(viewLedger,1,3);
+		pane.setPadding(new Insets(10,15,10,15));
 		scene = new Scene(pane, 350, 200);
 		primaryStage.setScene(scene);
 		primaryStage.setWidth(500);
@@ -80,8 +80,10 @@ public class Main extends Application{
 		//Creating new window
 		Label newLabel = new Label();
 		newLabel.setText("Please Choose transactions to assign");
-        secondaryStage = new Stage();
-        secondaryStage.setTitle("Assigning Transactions");
+    transactions
+    secondaryStage = new Stage();
+    secondaryStage.setTitle("Assigning Transactions");
+
 		secondaryStage.setWidth(500);
 		secondaryStage.setHeight(400);
 		//
@@ -100,6 +102,7 @@ public class Main extends Application{
 			chosenBuyer = viewedBuyers.getValue();
 		});
 		//
+     transactions
         // HashMap to keep track of what's been selected or not
         HashMap<StoredTransaction,Boolean> selectedOrNot = new HashMap<>(); 
         for(StoredTransaction transaction : transactionList) {
@@ -112,21 +115,23 @@ public class Main extends Application{
      	topRow.setSpacing(10);
 		VBox vbox = new VBox();
 		vbox.setSpacing(10);
-        // Button for assigning the transactions button to return to main menu
-     	Button assignTransactions = new Button("Assign");
+        	// Button for assigning the transactions button to return to main menu
+     		Button assignTransactions = new Button("Assign");
 		assignTransactions.setPrefSize(100, 40);
-     	assignTransactions.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-     		if(chosenBuyer == null) {
-     			newLabel.setText("Please Choose a buyer");
-     		} else {
-     			for(StoredTransaction t : toBeAssigned) {
-     				t.setBuyer(chosenBuyer);
+     		assignTransactions.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+     			if(chosenBuyer == null) {
+     				newLabel.setText("Please Choose a buyer");
+  			} else {
+   				for(StoredTransaction t : toBeAssigned) {
+     					t.setBuyer(chosenBuyer);
+     				}
+   				for(StoredTransaction t : toBeAssigned) {
+       					vbox.getChildren().remove(labelMap.get(t));
+     					selectedOrNot.remove(t);
+     					labelMap.remove(t);
+     				}		
      			}
-     			for(StoredTransaction t : toBeAssigned) {
-         			vbox.getChildren().remove(labelMap.get(t));
-     				selectedOrNot.remove(t);
-     				labelMap.remove(t);
-     			}
+ transactions
      			
      		}
      	});
@@ -156,15 +161,16 @@ public class Main extends Application{
             selectedOrNot.put(transaction, !selected);
             });
             vbox.getChildren().add(transactionLabel);
+
 		}
-        ScrollPane pane = new ScrollPane();
+        	ScrollPane pane = new ScrollPane();
 		pane.setContent(vbox);
-        pane.setFitToWidth(true);
-        VBox vBoxFinal = new VBox(newLabel,topRow,pane);
-        vBoxFinal.setSpacing(10);
+        	pane.setFitToWidth(true);
+        	VBox vBoxFinal = new VBox(newLabel,topRow,pane);
+        	vBoxFinal.setSpacing(10);
 		Scene scene = new Scene(vBoxFinal, 300, 200);
-        secondaryStage.setScene(scene);
-        secondaryStage.show();
+        	secondaryStage.setScene(scene);
+        	secondaryStage.show();
 	}
 	
 	public static void main(String[] args) {

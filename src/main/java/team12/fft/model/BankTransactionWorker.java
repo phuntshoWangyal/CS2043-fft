@@ -1,4 +1,3 @@
-
 package team12.fft.model;
 
 import java.io.IOException;
@@ -13,7 +12,7 @@ public class BankTransactionWorker {
 	private static boolean upToDate = false;
 	
 	//Contributing authors: Hayden Lees
-	public static void readIn(ObjectReader<BankTransaction> reader) throws Exception {
+	public static void readIn(ObjectReader<BankTransaction> reader) {
 		if (wasStarted) {return;}
 		try {
 			while(true) {

@@ -5,20 +5,21 @@ import team12.fft.datastore.AbstractReader;
 
 //Contributing authors: Hayden Lees
 
-public class CategoryRepo extends Repo {
+public class CategoryRepo {
 	private ArrayList<Category> list;
+	private AbstractReader reader;
 	
 	//Contributing authors: Hayden Lees
 	public CategoryRepo(AbstractReader reader) {
-		super(reader);
+		this.reader = reader;
 	}
 
+	//Contributing authors: Hayden Lees
 	public ArrayList<Category> getList() {
 		return list;
 	}
 	
 	//Contributing authors: Hayden Lees
-	@Override
 	public void load() {
 		if (!reader.open()) {
 			return;
@@ -36,7 +37,7 @@ public class CategoryRepo extends Repo {
 					keywords.add(part);
 				}
 			} else {
-				continue; //Figure this out
+				continue;
 			}
 			try {
 				Category newCategory = new Category(keywords, title);

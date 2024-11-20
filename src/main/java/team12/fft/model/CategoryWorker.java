@@ -1,4 +1,3 @@
-
 package team12.fft.model;
 
 import java.io.IOException;
@@ -13,7 +12,7 @@ public class CategoryWorker {
 	private static boolean wasStarted = false;
 	
 	//Contributing authors: Hayden Lees
-	public static void readIn(ObjectReader<Category> reader) throws Exception {
+	public static void readIn(ObjectReader<Category> reader) {
 		if (wasStarted) {return;}
 		try {
 			while(true) {
