@@ -2,6 +2,7 @@ package main.java.team12.fft.datastore;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+//contributing author Phuntsho Wangyal Galay
 public class DateParser {
     private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
 
