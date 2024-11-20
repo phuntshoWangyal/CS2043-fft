@@ -1,9 +1,7 @@
 package team12.fft;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import team12.fft.datastore.AbstractReader;
-import team12.fft.datastore.ObjectReader;
+import team12.fft.view.builder.*;
 import team12.fft.model.*;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -40,7 +38,6 @@ public class Main extends Application{
 	@Override
 	public void start(Stage primaryStage) {
 		//Load any saved data from previous uses
-		initialize();
 		primaryStage.setTitle("Family Financial Tracker");
 		Label label = new Label();
 		//buttons
@@ -83,14 +80,11 @@ public class Main extends Application{
 		//Creating new window
 		Label newLabel = new Label();
 		newLabel.setText("Please Choose transactions to assign");
-		StackPane.setAlignment(newLabel,Pos.TOP_CENTER);
         secondaryStage = new Stage();
         secondaryStage.setTitle("Assigning Transactions");
 		secondaryStage.setWidth(500);
 		secondaryStage.setHeight(400);
 		//
-		// This needs to retrieve all the unassigned transactions and a list of all buyers from the datastore but i don't know how to do that yet
-		// Testing with Strings instead
 		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
 		ListView<StoredTransaction> viewedTransactions = new ListView<>(transactionList);
 		viewedTransactions.setOrientation(Orientation.VERTICAL);
@@ -106,7 +100,6 @@ public class Main extends Application{
 			chosenBuyer = viewedBuyers.getValue();
 		});
 		//
-	
         // HashMap to keep track of what's been selected or not
         HashMap<StoredTransaction,Boolean> selectedOrNot = new HashMap<>(); 
         for(StoredTransaction transaction : transactionList) {
@@ -138,9 +131,9 @@ public class Main extends Application{
      		}
      	});
      	Button exit = new Button("Return to main menu");
-		assignTransactions.setPrefSize(100, 40);
+     	exit.setPrefSize(100, 40);
      	exit.setOnAction(e -> secondaryStage.close());
-     		//
+     	//
      	topRow.getChildren().addAll(assignTransactions, exit);
         //Creating a label for each transaction
         for(StoredTransaction transaction : viewedTransactions.getItems()) {
@@ -148,13 +141,12 @@ public class Main extends Application{
 			labelMap.put(transaction, transactionLabel);
             transactionLabel.setFont(new Font(16));
             transactionLabel.setMinWidth(200);
-            //transactionLabel.setPadding(new javafx.geometry.Insets(10));
             transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;");
-
             // Adding a click event to each label to work with highlighting
             transactionLabel.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
             boolean selected = selectedOrNot.get(transaction);
             if (selected) {
+            	//ChatGPT gave me the String I used for this
             	transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
                 toBeAssigned.remove(transaction);
             } else {
@@ -176,38 +168,8 @@ public class Main extends Application{
 	}
 	
 	public static void main(String[] args) {
+		InitializeSystem.initialize();
 		launch(args);
-	}
-	
-	private void initialize() {
-		try {
-			ObjectReader<Buyer> buyerReader = new ObjectReader<Buyer>("BuyerObjects.obj");
-			BuyerWorker.readIn(buyerReader);
-			buyerReader.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		try {
-			ObjectReader<StoredTransaction> storedTransactionReader = new ObjectReader<StoredTransaction>("StoredTransactionObjects.obj");
-			StoredTransactionWorker.readIn(storedTransactionReader);
-			storedTransactionReader.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		try {
-			ObjectReader<BankTransaction> bankTransactionReader = new ObjectReader<BankTransaction>("BankTransactionObjects.obj");
-			BankTransactionWorker.readIn(bankTransactionReader);
-			bankTransactionReader.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		try {
-			ObjectReader<Category> categoryReader = new ObjectReader<Category>("CategoryObjects.obj");
-			CategoryWorker.readIn(categoryReader);
-			categoryReader.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 	}
 	
 }
