@@ -1,9 +1,12 @@
+
 package main.java.team12.fft.model;
 
 import main.java.team12.fft.datastore.AbstractReader;
+
 import java.util.ArrayList;
 
 //Contributing authors: Hayden Lees
+
 
 public class BankTransactionRepo extends TransactionRepo {
 	private ArrayList<BankTransaction> transactionList;
@@ -15,6 +18,7 @@ public class BankTransactionRepo extends TransactionRepo {
 	}
 	
 	//Should Load return the list or are we fine with this
+
 	public ArrayList<BankTransaction> getList() {
 		return transactionList;
 	}
@@ -76,10 +80,5 @@ public class BankTransactionRepo extends TransactionRepo {
 	    System.out.println("Total transactions loaded: " + transactionList.size());
 	}
 
-
-	
-	
-
-	
-	
 }
+
