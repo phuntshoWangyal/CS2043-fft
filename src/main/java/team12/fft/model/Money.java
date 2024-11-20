@@ -27,7 +27,7 @@ public class Money implements Comparable<Money>, Serializable {
     public float add(String val1, String val2) {
         BigDecimal sum = new BigDecimal(val1);
         BigDecimal newVal = new BigDecimal(val2);
-        sum = sum.add(newVal); // Fix to actually update the sum
+        sum = sum.add(newVal);
         return sum.floatValue();
     }
 
