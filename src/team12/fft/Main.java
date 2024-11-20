@@ -80,8 +80,10 @@ public class Main extends Application{
 		//Creating new window
 		Label newLabel = new Label();
 		newLabel.setText("Please Choose transactions to assign");
-        	secondaryStage = new Stage();
-        	secondaryStage.setTitle("Assigning Transactions");
+    transactions
+    secondaryStage = new Stage();
+    secondaryStage.setTitle("Assigning Transactions");
+
 		secondaryStage.setWidth(500);
 		secondaryStage.setHeight(400);
 		//
@@ -100,16 +102,17 @@ public class Main extends Application{
 			chosenBuyer = viewedBuyers.getValue();
 		});
 		//
-        	// HashMap to keep track of what's been selected or not
-        	HashMap<StoredTransaction,Boolean> selectedOrNot = new HashMap<>(); 
-        	for(StoredTransaction transaction : transactionList) {
-        		//Make sure this is transactionID to have the key be unique
-        		selectedOrNot.put(transaction, false);
-        	}
-        	// ArrayList to be passed to the method for updating the buyer field in Transaction
-        	ArrayList<StoredTransaction> toBeAssigned = new ArrayList<StoredTransaction>();
-        	HBox topRow = new HBox(viewedBuyers);
-     		topRow.setSpacing(10);
+     transactions
+        // HashMap to keep track of what's been selected or not
+        HashMap<StoredTransaction,Boolean> selectedOrNot = new HashMap<>(); 
+        for(StoredTransaction transaction : transactionList) {
+        	//Make sure this is transactionID to have the key be unique
+        	selectedOrNot.put(transaction, false);
+        }
+        // ArrayList to be passed to the method for updating the buyer field in Transaction
+        ArrayList<StoredTransaction> toBeAssigned = new ArrayList<StoredTransaction>();
+        HBox topRow = new HBox(viewedBuyers);
+     	topRow.setSpacing(10);
 		VBox vbox = new VBox();
 		vbox.setSpacing(10);
         	// Button for assigning the transactions button to return to main menu
@@ -128,33 +131,37 @@ public class Main extends Application{
      					labelMap.remove(t);
      				}		
      			}
-     		});
-     		Button exit = new Button("Return to main menu");
-     		exit.setPrefSize(100, 40);
-     		exit.setOnAction(e -> secondaryStage.close());
-     		//
-     		topRow.getChildren().addAll(assignTransactions, exit);
-       		//Creating a label for each transaction
-       	 	for(StoredTransaction transaction : viewedTransactions.getItems()) {
+ transactions
+     			
+     		}
+     	});
+     	Button exit = new Button("Return to main menu");
+     	exit.setPrefSize(100, 40);
+     	exit.setOnAction(e -> secondaryStage.close());
+     	//
+     	topRow.getChildren().addAll(assignTransactions, exit);
+        //Creating a label for each transaction
+        for(StoredTransaction transaction : viewedTransactions.getItems()) {
 			Label transactionLabel = new Label(transaction.toString());
 			labelMap.put(transaction, transactionLabel);
-           		transactionLabel.setFont(new Font(16));
-           		transactionLabel.setMinWidth(200);
-           		transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;");
-            		// Adding a click event to each label to work with highlighting
-            		transactionLabel.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-            			boolean selected = selectedOrNot.get(transaction);
-            			if (selected) {
-            				//ChatGPT gave me the String I used for this
-            				transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
-                			toBeAssigned.remove(transaction);
-            			} else {
-                			transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
-                			toBeAssigned.add(transaction);
-            			}
-            			selectedOrNot.put(transaction, !selected);
-            		});
-            		vbox.getChildren().add(transactionLabel);
+            transactionLabel.setFont(new Font(16));
+            transactionLabel.setMinWidth(200);
+            transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;");
+            // Adding a click event to each label to work with highlighting
+            transactionLabel.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+            boolean selected = selectedOrNot.get(transaction);
+            if (selected) {
+            	//ChatGPT gave me the String I used for this
+            	transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
+                toBeAssigned.remove(transaction);
+            } else {
+                transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
+                toBeAssigned.add(transaction);
+            }
+            selectedOrNot.put(transaction, !selected);
+            });
+            vbox.getChildren().add(transactionLabel);
+
 		}
         	ScrollPane pane = new ScrollPane();
 		pane.setContent(vbox);
