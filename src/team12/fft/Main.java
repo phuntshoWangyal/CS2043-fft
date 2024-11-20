@@ -1,0 +1,174 @@
+package team12.fft;
+import java.util.ArrayList;
+import java.util.HashMap;
+import team12.fft.view.builder.*;
+import team12.fft.model.*;
+import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
+import javafx.geometry.HPos;
+import javafx.geometry.Pos;
+import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
+import javafx.scene.control.ListView;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.control.ComboBox;
+// Contributing Authors: Ian Millican
+public class Main extends Application{
+
+	GridPane pane;
+	Scene scene;
+	StackPane assignPane;
+	Stage secondaryStage;
+	Buyer chosenBuyer = null;
+ 	HashMap<StoredTransaction,Label> labelMap = new HashMap<>();
+ 	
+	
+	// Contributing Authors: Ian Millican
+	@Override
+	public void start(Stage primaryStage) {
+		//Load any saved data from previous uses
+		primaryStage.setTitle("Family Financial Tracker");
+		Label label = new Label();
+		//buttons
+		Button assign = new Button("Assign Transactions");
+		Button upload = new Button("Upload Bank Statemnt");
+		Button viewTransactions = new Button("View Transactions");
+		Button viewLedger = new Button("View Ledger");
+		
+		assign.setOnAction(e->assign());
+		
+		viewTransactions.setMaxWidth(Double.MAX_VALUE);
+        	upload.setMaxWidth(Double.MAX_VALUE);
+        	assign.setMaxWidth(Double.MAX_VALUE);
+        	viewLedger.setMaxWidth(Double.MAX_VALUE);
+        	viewTransactions.setMaxHeight(Double.MAX_VALUE);
+        	upload.setMaxHeight(Double.MAX_VALUE);
+        	assign.setMaxHeight(Double.MAX_VALUE);
+        	viewLedger.setMaxHeight(Double.MAX_VALUE);
+        
+		label.setText("Welcome to the Family Financial Tracker!\nWhat would you like to do?");
+		pane = new GridPane();
+		pane.setHgap(10);
+        	pane.setVgap(10);
+        	pane.add(label, 0, 0,4,2);
+        	GridPane.setHalignment(label, HPos.CENTER);
+       		// Position is column, row
+        	pane.add(assign,0,2);
+        	pane.add(upload,1,2);
+        	pane.add(viewTransactions,0,3);
+        	pane.add(viewLedger,1,3);
+		pane.setPadding(new Insets(10,15,10,15));
+		scene = new Scene(pane, 350, 200);
+		primaryStage.setScene(scene);
+		primaryStage.setWidth(500);
+		primaryStage.setHeight(250);
+		primaryStage.show();
+	}
+	// Contributing Author Ian Millican
+	public void assign() {
+		//Creating new window
+		Label newLabel = new Label();
+		newLabel.setText("Please Choose transactions to assign");
+        	secondaryStage = new Stage();
+        	secondaryStage.setTitle("Assigning Transactions");
+		secondaryStage.setWidth(500);
+		secondaryStage.setHeight(400);
+		//
+		ObservableList<StoredTransaction> transactionList = FXCollections.<StoredTransaction>observableArrayList(StoredTransactionWorker.getList(1));
+		ListView<StoredTransaction> viewedTransactions = new ListView<>(transactionList);
+		viewedTransactions.setOrientation(Orientation.VERTICAL);
+		viewedTransactions.setPrefSize(800, 1200);
+		
+		// The buyers we can choose from
+		ArrayList<Buyer> buyerLst = BuyerWorker.getList();
+		ObservableList<Buyer> buyerList = FXCollections.observableArrayList(buyerLst);
+		ComboBox<Buyer> viewedBuyers = new ComboBox<>(buyerList);
+		viewedBuyers.setPrefSize(200, 40);
+		viewedBuyers.setItems(buyerList);
+		viewedBuyers.setOnAction(e -> {
+			chosenBuyer = viewedBuyers.getValue();
+		});
+		//
+        	// HashMap to keep track of what's been selected or not
+        	HashMap<StoredTransaction,Boolean> selectedOrNot = new HashMap<>(); 
+        	for(StoredTransaction transaction : transactionList) {
+        		//Make sure this is transactionID to have the key be unique
+        		selectedOrNot.put(transaction, false);
+        	}
+        	// ArrayList to be passed to the method for updating the buyer field in Transaction
+        	ArrayList<StoredTransaction> toBeAssigned = new ArrayList<StoredTransaction>();
+        	HBox topRow = new HBox(viewedBuyers);
+     		topRow.setSpacing(10);
+		VBox vbox = new VBox();
+		vbox.setSpacing(10);
+        	// Button for assigning the transactions button to return to main menu
+     		Button assignTransactions = new Button("Assign");
+		assignTransactions.setPrefSize(100, 40);
+     		assignTransactions.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+     			if(chosenBuyer == null) {
+     				newLabel.setText("Please Choose a buyer");
+  			} else {
+   				for(StoredTransaction t : toBeAssigned) {
+     					t.setBuyer(chosenBuyer);
+     				}
+   				for(StoredTransaction t : toBeAssigned) {
+       					vbox.getChildren().remove(labelMap.get(t));
+     					selectedOrNot.remove(t);
+     					labelMap.remove(t);
+     				}		
+     			}
+     		});
+     		Button exit = new Button("Return to main menu");
+     		exit.setPrefSize(100, 40);
+     		exit.setOnAction(e -> secondaryStage.close());
+     		//
+     		topRow.getChildren().addAll(assignTransactions, exit);
+       		//Creating a label for each transaction
+       	 	for(StoredTransaction transaction : viewedTransactions.getItems()) {
+			Label transactionLabel = new Label(transaction.toString());
+			labelMap.put(transaction, transactionLabel);
+           		transactionLabel.setFont(new Font(16));
+           		transactionLabel.setMinWidth(200);
+           		transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;");
+            		// Adding a click event to each label to work with highlighting
+            		transactionLabel.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+            			boolean selected = selectedOrNot.get(transaction);
+            			if (selected) {
+            				//ChatGPT gave me the String I used for this
+            				transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: white;"); // Unhighlight
+                			toBeAssigned.remove(transaction);
+            			} else {
+                			transactionLabel.setStyle("-fx-border-color: black; -fx-background-color: lightgray;"); // Highlight
+                			toBeAssigned.add(transaction);
+            			}
+            			selectedOrNot.put(transaction, !selected);
+            		});
+            		vbox.getChildren().add(transactionLabel);
+		}
+        	ScrollPane pane = new ScrollPane();
+		pane.setContent(vbox);
+        	pane.setFitToWidth(true);
+        	VBox vBoxFinal = new VBox(newLabel,topRow,pane);
+        	vBoxFinal.setSpacing(10);
+		Scene scene = new Scene(vBoxFinal, 300, 200);
+        	secondaryStage.setScene(scene);
+        	secondaryStage.show();
+	}
+	
+	public static void main(String[] args) {
+		InitializeSystem.initialize();
+		launch(args);
+	}
+	
+}
