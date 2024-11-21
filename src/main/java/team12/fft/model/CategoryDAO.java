@@ -1,4 +1,4 @@
-package team12.fft.model;
+package main.java.team12.fft.model;
 
 // CategoryDAO.java 
 // Contributing author: Nyidha Yoezer 
