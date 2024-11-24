@@ -2,8 +2,8 @@ package main.java.team12.fft.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import team12.fft.datastore.ObjectReader;
-import team12.fft.datastore.ObjectWriter;
+import main.java.team12.fft.datastore.ObjectReader;
+import main.java.team12.fft.datastore.ObjectWriter;
 
 //Contributing authors: Hayden Lees
 
@@ -73,6 +73,13 @@ public class StoredTransactionWorker {
 	//Contributing authors: Hayden Lees
 	public static boolean getStatus() {
 		return upToDate;
+	}
+	
+	//Contributing Author: Ian Millican
+	public static void assign(ArrayList<StoredTransaction> listIn, Buyer b) {
+		for(StoredTransaction t: listIn) {
+			t.setBuyer(b);
+		}
 	}
 
 }

@@ -1,0 +1,57 @@
+package main.java.team12.fft.view.builders;
+
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Region;
+import javafx.stage.Stage;
+import javafx.util.Builder;
+import main.java.team12.fft.view.controllers.AssignTransactionController;
+import main.java.team12.fft.view.controllers.BankTransactionController;
+// Contributing Author: Ian Millican, Phuntsho Wangyal Galay
+public class MainLayoutViewBuilder implements Builder<Region>{
+	Stage stage;
+	public MainLayoutViewBuilder(Stage stage) {
+		this.stage = stage;
+	}
+
+	@Override
+	public Region build() {
+		
+		GridPane results = new GridPane();
+		results.add(buttonBuild("Upload Bank Statement",2),0,0);
+		results.add(buttonBuild("Assign Transactions",1),1,0);
+		results.add(buttonBuild("Save Ledger",3),0,1);
+		results.add(buttonBuild("View Transactions",4),1,1);
+		results.setPadding(new Insets(10,10,10,10));
+		results.setHgap(10);
+		results.setVgap(10);
+		
+		return results;
+	}
+	
+	private Node buttonBuild(String label, int num) {
+		Button result = new Button(label);
+		switch (num) {
+		case 1: 
+			result.setOnAction(e-> {
+				AssignTransactionController controller = new AssignTransactionController();
+				stage.setScene(new Scene(controller.getView(),600,400));
+				stage.setTitle("Assign Transactions");
+			});
+		case 2:
+			//Phuntsho Can you do this one? Mine is done above and yours should be similar
+			result.setOnAction(e -> {
+				
+			});
+		case 3:
+			// Do later
+		case 4:
+			// Do later
+		}
+		return result;
+	}
+
+}

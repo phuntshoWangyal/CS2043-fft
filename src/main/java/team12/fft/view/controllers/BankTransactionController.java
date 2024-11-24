@@ -3,7 +3,7 @@ package main.java.team12.fft.view.controllers;
 import main.java.team12.fft.datastore.CsvReader;
 import main.java.team12.fft.datastore.CsvWriter;
 import main.java.team12.fft.datastore.ObjectWriter;
-import team12.fft.model.BankTransaction;
+import main.java.team12.fft.model.BankTransaction;
 import main.java.team12.fft.model.BankTransactionRepo;
 import main.java.team12.fft.view.builders.BankTransactionView;
 

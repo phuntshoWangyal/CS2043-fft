@@ -1,4 +1,4 @@
-package team12.fft.model;
+package main.java.team12.fft.model;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
