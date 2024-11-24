@@ -20,7 +20,7 @@ public class BankTransactionView {
         this.stage = primaryStage;
         this.stage.setTitle("Bank Transaction Manager");
 
-        // UI components
+       
         uploadButton = new Button("Upload CSV");
         saveButton = new Button("Save to File");
         statusLabel = new Label("Status: Waiting for action");

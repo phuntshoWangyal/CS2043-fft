@@ -1,4 +1,4 @@
-package team12.fft.datastore;
+package main.java.team12.fft.datastore;
 
 import java.io.IOException;
 
