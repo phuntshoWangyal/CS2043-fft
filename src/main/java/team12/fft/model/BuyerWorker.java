@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import main.java.team12.fft.datastore.ObjectReader;
-import main.java,team12.fft.datastore.ObjectWriter;
+import main.java.team12.fft.datastore.ObjectWriter;
 
 //Contributing authors: Hayden Lees
 public class BuyerWorker {

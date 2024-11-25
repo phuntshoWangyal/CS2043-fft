@@ -27,12 +27,7 @@ public class AssignTransactionViewBuilder implements Builder<Region>{
 	private ArrayList<StoredTransaction> toBeAssigned = new ArrayList<StoredTransaction>();
 	
 	public AssignTransactionViewBuilder() {
-		ArrayList<Buyer> b = new ArrayList<Buyer>();
-		for(int i=0; i<10; i++) {
-			b.add(new Buyer("buyer"+i));
-		}
-		buyers = new ComboBox<Buyer>(FXCollections.observableArrayList(b));
-		//buyers = new ComboBox<>(FXCollections.observableArrayList(BuyerWorker.getList()));
+		buyers = new ComboBox<>(FXCollections.observableArrayList(BuyerWorker.getList()));
 		assignButton = new Button("Assign");
 		assignButton.setOnAction(e-> {
 			if(buyers.getValue()!=null) {

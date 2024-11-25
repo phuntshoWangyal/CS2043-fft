@@ -41,15 +41,25 @@ public class MainLayoutViewBuilder implements Builder<Region>{
 				stage.setScene(new Scene(controller.getView(),600,400));
 				stage.setTitle("Assign Transactions");
 			});
+			break;
 		case 2:
 			//Phuntsho Can you do this one? Mine is done above and yours should be similar
 			result.setOnAction(e -> {
-				
+				System.out.println("This will allow us to upload bank statements.");
 			});
+			break;
 		case 3:
 			// Do later
+			result.setOnAction(e-> {
+				System.out.println("This will allow us to save a ledger.");
+			});
+			break;
 		case 4:
 			// Do later
+			result.setOnAction(e->{
+				System.out.println("This will let us view a list of transactions");
+			});
+			break;
 		}
 		return result;
 	}
