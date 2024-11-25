@@ -1,4 +1,4 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 
 import java.io.Serializable;
 
@@ -26,5 +26,4 @@ public class BankTransaction extends Transaction implements Serializable {
 	public Money getBalance() {
 		return balance;
 	}
-	
 }
