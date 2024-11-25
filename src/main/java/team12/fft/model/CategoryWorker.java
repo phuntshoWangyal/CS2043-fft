@@ -1,4 +1,4 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -16,8 +16,9 @@ public class CategoryWorker {
 		if (wasStarted) {return;}
 		try {
 			while(true) {
-				list.add(reader.getNext());
-				Category.incrementNextID();
+				Category newC = reader.getNext();
+				list.add(newC);
+				Category.changeNextID(newC.getID());
 			}
 		} catch (IOException e) { //expected when the while reaches end of file
 			wasStarted = true;

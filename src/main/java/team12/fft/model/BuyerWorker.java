@@ -1,4 +1,4 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -16,8 +16,9 @@ public class BuyerWorker {
 		if (wasStarted) {return;}
 		try {
 			while(true) {
-				list.add(reader.getNext());
-				Buyer.incrementNextID();
+				Buyer newB = reader.getNext();
+				list.add(newB);
+				Buyer.changeNextID(newB.getID());
 			}
 		} catch (IOException e) {
 			wasStarted = true;
