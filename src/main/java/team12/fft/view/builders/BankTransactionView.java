@@ -1,4 +1,4 @@
-package main.java.team12.fft.view.builders;
+package team12.fft.view.builders;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
