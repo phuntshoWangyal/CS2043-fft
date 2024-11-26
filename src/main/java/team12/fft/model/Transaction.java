@@ -1,60 +1,60 @@
 package team12.fft.model;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
-
-//Contributing authors: Hayden Lees
-
-public abstract class Transaction implements Comparable<Transaction>,Serializable {
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	protected static int nextID = 0;
+// Contributing Author, Ian Millican and Hayden Lees
+public abstract class Transaction implements Comparable<Transaction>, Serializable{
+	
+	private static final long serialVersionUID = 14345643L;
+	private int transactionID;
+	private static int nextID = 0;
+	private LocalDate transactionDate;
+	private String description;
 	private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
-	protected int ID;
-	protected Date date;
-	protected String desc;
+	private Buyer buyer;
 	
-	//Contributing authors: Hayden Lees
-	public Transaction(String date, String desc) {
-		ID = nextID;
+	public Transaction(String transactionDate2, String description2) {
+		transactionID = nextID;
 		nextID++;
-		this.date = (Date) formatter.parse(date);
-		this.desc = desc;
+		transactionDate = LocalDate.parse(transactionDate2,formatter);
+		description = description2;
+		buyer = null;
 	}
 	
-	//Contributing authors: Hayden Lees
-	public int getID() {
-		return ID;
+	public LocalDate getDate() {
+		return transactionDate;
 	}
 	
-	//Contributing authors: Hayden Lees
-	public Date getDate() {
-		return date;
-	}
-	
-	//Contributing authors: Hayden Lees
 	public String getDescription() {
-		return desc;
+		return description;
 	}
 	
-	//Contributing authors: Hayden Lees
-	//Figure out how to sort by properties
-	@Override
+	public int getID() {
+		return transactionID;
+	}
+	
+	@Override 
 	public int compareTo(Transaction other) {
-		return 0;
-		//TO DO LATER
+		int result = this.transactionDate.compareTo(other.getDate());
+		if (result != 0) {
+			return result;			
+		}
+		else {
+			result = this.transactionID - other.getID();
+			return result;
+		}
 	}
 	
-	public static void incrementNextID() {
-		nextID++;
+	public void setBuyer(Buyer buyerIn) {
+		buyer = buyerIn;
+	}
+	
+	public Buyer getBuyer() {
+		return buyer;
 	}
 	
 	public static void changeNextID(int newID) {
-		if (newID > nextID) {
-			nextID = newID;
-		}
+		nextID = (newID > nextID) ? newID: nextID;
 	}
 }
