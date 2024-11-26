@@ -6,7 +6,7 @@ public class StoredTransaction extends Transaction {
 	 * 
 	 */
 	private static final long serialVersionUID = 2L;
-	private Money value; //Credit (outgoing) is positive, Debit (incoming) is negative,
+	private Money value;
 	private Buyer buyer;
 	private Category category;
 	
@@ -83,11 +83,10 @@ public class StoredTransaction extends Transaction {
 		return (category != null);
 	}
 	
-	//Contributing authors: Hayden Lees
-	//Figure out how to sort by properties
+	// Contributing Author Ian Millican
 	@Override
-	public int compareTo(Transaction other) {
-		return 0;
-		//TO DO LATER
+	public String toString() {
+		String str = String.format("%s, %s, %s", super.getDate(),super.getDescription(),value.toString());
+		return str;
 	}
 }
