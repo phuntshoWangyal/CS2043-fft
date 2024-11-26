@@ -73,8 +73,6 @@ public class Category implements Serializable{
 	}
 	
 	public static void changeNextID(int newID) {
-		if (newID > nextID) {
-			nextID = newID;
-		}
+		nextID = (newID > nextID) ? newID: nextID;
 	}
 }
