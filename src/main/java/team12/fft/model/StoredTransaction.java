@@ -1,4 +1,4 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 
 //Contributing authors: Hayden Lees
 public class StoredTransaction extends Transaction {

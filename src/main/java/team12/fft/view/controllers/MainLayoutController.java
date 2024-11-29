@@ -1,6 +1,6 @@
-package main.java.team12.fft.view.controllers;
+package team12.fft.view.controllers;
 
-import main.java.team12.fft.view.builders.MainLayoutViewBuilder;
+import team12.fft.view.builders.MainLayoutViewBuilder;
 
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;

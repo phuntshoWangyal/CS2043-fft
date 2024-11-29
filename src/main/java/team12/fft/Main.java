@@ -1,12 +1,10 @@
-package main.java.team12.fft;
+package team12.fft;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import main.java.team12.fft.view.controllers.BankTransactionController;
-import main.java.team12.fft.view.controllers.MainLayoutController;
-import main.java.team12.fft.view.builders.BankTransactionView;
+import team12.fft.view.controllers.MainLayoutController;
 //Contributing Authors: Ian Millican, Phuntsho Wangyal Galay
 public class Main extends Application {
     @Override

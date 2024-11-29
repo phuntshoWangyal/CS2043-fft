@@ -1,8 +1,8 @@
-package main.java.team12.fft.view.builders;
+package team12.fft.view.builders;
 
-import main.java.team12.fft.model.Buyer;
-import main.java.team12.fft.model.StoredTransaction;
-import main.java.team12.fft.model.StoredTransactionWorker;
+import team12.fft.model.Buyer;
+import team12.fft.model.StoredTransaction;
+import team12.fft.model.StoredTransactionWorker;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,7 +12,7 @@ import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.util.Builder;
-import main.java.team12.fft.model.BuyerWorker;
+import team12.fft.model.BuyerWorker;
 import javafx.scene.control.ComboBox;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;

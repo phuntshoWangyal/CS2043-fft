@@ -1,7 +1,7 @@
 
-package main.java.team12.fft.model;
+package .team12.fft.model;
 
-import main.java.team12.fft.datastore.AbstractReader;
+import team12.fft.datastore.AbstractReader;
 
 import java.util.ArrayList;
 

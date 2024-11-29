@@ -1,4 +1,4 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 import java.math.BigDecimal;
 
 //Contributing authors are Ian Millican and Phuntsho Wangyal Galay

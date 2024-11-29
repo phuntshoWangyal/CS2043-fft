@@ -1,4 +1,4 @@
-package main.java.team12.fft.view.builders;
+package team12.fft.view.builders;
 
 import javafx.geometry.Insets;
 import javafx.scene.Node;
@@ -8,8 +8,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import javafx.util.Builder;
-import main.java.team12.fft.view.controllers.AssignTransactionController;
-import main.java.team12.fft.view.controllers.BankTransactionController;
+import team12.fft.view.controllers.AssignTransactionController;
+import team12.fft.view.controllers.BankTransactionController;
+import team12.fft.view.controllers.ViewTransactionController;
 // Contributing Author: Ian Millican, Phuntsho Wangyal Galay
 public class MainLayoutViewBuilder implements Builder<Region>{
 	Stage stage;
@@ -57,7 +58,9 @@ public class MainLayoutViewBuilder implements Builder<Region>{
 		case 4:
 			// Do later
 			result.setOnAction(e->{
-				System.out.println("This will let us view a list of transactions");
+				ViewTransactionController controller = new ViewTransactionController(stage);
+				stage.setScene(new Scene(controller.getView(),600,400));
+				stage.setTitle("This will allow us to vieww specific transactions");
 			});
 			break;
 		}

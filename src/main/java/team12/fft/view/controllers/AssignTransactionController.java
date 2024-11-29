@@ -1,10 +1,10 @@
-package main.java.team12.fft.view.controllers;
+package team12.fft.view.controllers;
 
 import java.util.ArrayList;
 import javafx.scene.layout.Region;
-import main.java.team12.fft.model.StoredTransaction;
-import main.java.team12.fft.model.StoredTransactionWorker;
-import main.java.team12.fft.view.builders.AssignTransactionViewBuilder;
+import team12.fft.model.StoredTransaction;
+import team12.fft.model.StoredTransactionWorker;
+import team12.fft.view.builders.AssignTransactionViewBuilder;
 // Contributing Author: Ian Millican
 public class AssignTransactionController {
 	private AssignTransactionViewBuilder builder;

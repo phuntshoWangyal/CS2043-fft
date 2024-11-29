@@ -1,9 +1,9 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import main.java.team12.fft.datastore.ObjectReader;
-import main.java.team12.fft.datastore.ObjectWriter;
+import team12.fft.datastore.ObjectReader;
+import team12.fft.datastore.ObjectWriter;
 
 //Contributing authors: Hayden Lees
 
@@ -47,14 +47,14 @@ public class StoredTransactionWorker {
 		switch (getFlags) {
 		case 1: //StoredTransactions with Unassigned buyer
 			for (StoredTransaction t : list) {
-				if (t.hasBuyer()) {
+				if (!t.hasBuyer()) {
 					ret.add(t);
 				}
 			}
 			return ret;
 		case 2: //StoredTransactions with Unassigned category
 			for (StoredTransaction t : list) {
-				if (t.hasCategory()) {
+				if (!t.hasCategory()) {
 					ret.add(t);
 				}
 			}
