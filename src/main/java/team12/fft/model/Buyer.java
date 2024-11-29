@@ -1,7 +1,10 @@
-package main.java.team12.fft.model;
+package team12.fft.model;
 
-public class Buyer {
+import java.io.Serializable;
+
+public class Buyer implements Serializable {
 	
+	private static final long serialVersionUID = -7893858115430231964L;
 	private String name;
 	private int buyerID;
 	public static int nextID = 0;
