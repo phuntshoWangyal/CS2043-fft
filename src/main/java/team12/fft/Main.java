@@ -11,7 +11,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws Exception {
     	VBox mainLayout = new VBox((new MainLayoutController(primaryStage)).getView());
     	primaryStage.setTitle("Family Financial Tracker");
-		primaryStage.setScene(new Scene(mainLayout,400,200));;
+		primaryStage.setScene(new Scene(mainLayout,350,100));;
 		primaryStage.show();
     }
 

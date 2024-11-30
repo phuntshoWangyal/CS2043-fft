@@ -1,6 +1,7 @@
 package team12.fft.view.builders;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -56,14 +57,15 @@ public class MainLayoutViewBuilder implements Builder<Region>{
 			});
 			break;
 		case 4:
-			// Do later
 			result.setOnAction(e->{
 				ViewTransactionController controller = new ViewTransactionController(stage);
-				stage.setScene(new Scene(controller.getView(),600,400));
+				stage.setScene(new Scene(controller.getView(),800,400));
 				stage.setTitle("This will allow us to vieww specific transactions");
 			});
 			break;
 		}
+		result.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+		result.setAlignment(Pos.CENTER);
 		return result;
 	}
 
