@@ -50,7 +50,7 @@ public class ViewTransactionsBuilder implements Builder<Region>{
 		result.add(createButton("View Transactions With No Assigned Buyer",1), 2, 0);
 		result.add(createButton("View Transactions With No Assigned Category",2), 0, 1);
 		result.add(createButton("View Assigned Transactions",3), 1, 1);
-		result.add(createButton("View Return to Main Menu",4), 2, 1);
+		result.add(createButton("Return to Main Menu",4), 2, 1);
 		result.setPadding(new Insets(10,10,10,10));
 		return result;
 	}
