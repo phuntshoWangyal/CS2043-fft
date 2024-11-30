@@ -16,6 +16,7 @@ import javafx.util.Builder;
 import team12.fft.model.Transaction;
 import team12.fft.view.controllers.MainLayoutController;
 import team12.fft.model.StoredTransactionWorker;
+//Contributing Author: Ian Millican 
 
 public class ViewTransactionsBuilder implements Builder<Region>{
 	Stage stage;
