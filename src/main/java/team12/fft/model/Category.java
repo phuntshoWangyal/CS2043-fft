@@ -68,6 +68,8 @@ public class Category implements Serializable{
 		nextID++;
 	}
 	
-	
+	public void setTitle(String newTitle) {
+		categoryTitle = newTitle;
+	}
 	
 }

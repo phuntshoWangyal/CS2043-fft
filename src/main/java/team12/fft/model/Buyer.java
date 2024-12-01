@@ -22,4 +22,8 @@ public class Buyer implements Serializable {
 	public static void incrementNextID() {
 		nextID++;
 	}
+	public void setName(String newName) {
+		name = newName;
+	}
+	
 }

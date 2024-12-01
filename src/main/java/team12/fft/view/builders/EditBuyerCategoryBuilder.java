@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -17,6 +18,7 @@ import team12.fft.model.BuyerWorker;
 import team12.fft.model.Category;
 import team12.fft.model.CategoryWorker;
 import team12.fft.view.controllers.EditBuyerCategoryController;
+import team12.fft.view.controllers.MainLayoutController;
 //Contributing Author: Ian Millican 
 public class EditBuyerCategoryBuilder implements Builder<Region>{
 	
@@ -24,8 +26,17 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	private ListView<Buyer> buyerList = new ListView<Buyer>(FXCollections.observableArrayList(BuyerWorker.getList()));
 	private ListView<Category> categoryList = new ListView<Category>(FXCollections.observableArrayList(CategoryWorker.getList()));
 	private SimpleStringProperty newBuyerName = new SimpleStringProperty("");
+	private SimpleStringProperty newCategoryName = new SimpleStringProperty("");
+	private Buyer selectedBuyer;
+	private Category selectedCategory;
 	
 	public EditBuyerCategoryBuilder(Stage stage) {
+		categoryList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue)->{
+			selectedCategory = categoryList.getSelectionModel().getSelectedItem();
+		});
+		buyerList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue)->{
+			selectedBuyer = buyerList.getSelectionModel().getSelectedItem();
+		});
 		this.stage = stage;
 	}
 
@@ -37,25 +48,75 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		result.getChildren().add(topRow());
 		result.getChildren().add(secondRow());
 		result.getChildren().add(bothLists());
+		result.getChildren().add(editBuyerTextField());
+		result.getChildren().add(bottomButtons());
+		
+		return result;
+	}
+
+	private Node editBuyerTextField() {
+		TextField result = new TextField();
+		result.setPromptText("Enter the new name for the selected Buyer...");
+		result.setStyle("-fx-prompt-text-fill: gray;");
+		newBuyerName.bind(result.textProperty());
+		return result;
+	}
+
+	private Node bottomButtons() {
+		HBox result = new HBox();
+		Region newNameButton = (Region) newNameButton();
+		newNameButton.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.getChildren().add(newNameButton);
+		Region mainMenuButton = (Region) mainMenuButton();
+		mainMenuButton.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.getChildren().add(mainMenuButton);
+		result.setPadding(new Insets(10,10,10,10));
+		result.setSpacing(10);
+		return result;
+	}
+
+	private Region mainMenuButton() {
+		Button result = new Button("Return to Main Menu");
+		result.setOnAction(e->{
+			MainLayoutController controller = new MainLayoutController(stage);
+			stage.setTitle("Family Financial Tracker");
+			stage.setScene(new Scene(controller.getView(),600,400));
+		});
+		return result;
+	}
+
+	private Node newNameButton() {
+		Button result = new Button("Change Buyer Name");
+		result.setOnAction(e->{selectedBuyer.setName(newBuyerName.getValue());});
 		return result;
 	}
 
 	private Node secondRow() {
-		HBox result = new HBox(newBuyerButton());
-		result.getChildren().add(changeCategoryNameButton());
+		Region buyerButton = (Region)newBuyerButton();
+		HBox result = new HBox(buyerButton);
+		buyerButton.prefWidthProperty().bind(result.widthProperty().divide(2));
+		Region categoryButton = (Region)changeCategoryNameButton();
+		categoryButton.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.setSpacing(10);
+		result.setPadding(new Insets(10,10,10,10));
+		result.getChildren().add(categoryButton);
 		return result;
 	}
 
 	private Node changeCategoryNameButton() {
 		Button result = new Button("Change Category Name");
 		result.setOnAction(e->{
-			
+			selectedCategory = categoryList.getSelectionModel().getSelectedItem();
+			selectedCategory.setTitle(newCategoryName.getValue());
 		});
 		return result;
 	}
 
 	private Node bothLists() {
-		HBox result = new HBox(buyerList);
+		HBox result = new HBox();
+		buyerList.prefWidthProperty().bind(result.widthProperty().divide(2));
+		categoryList.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.getChildren().add(buyerList);
 		result.getChildren().add(categoryList);
 		result.setPadding(new Insets(10,10,10,10));
 		result.setSpacing(10);
@@ -63,8 +124,13 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	}
 
 	private Node topRow() {
-		HBox result = new HBox(newBuyerField());
-		result.getChildren().add(editCategoryField());
+		HBox result = new HBox();
+		Region buyerField = (Region) newBuyerField();
+		Region categoryField = (Region) editCategoryField();
+		buyerField.prefWidthProperty().bind(result.widthProperty().divide(2));
+		categoryField.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.getChildren().add(buyerField);
+		result.getChildren().add(categoryField);
 		result.setPadding(new Insets(10,10,10,10));
 		result.setSpacing(10);
 		return result;
@@ -74,8 +140,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		TextField result = new TextField();
 		result.setPromptText("Enter the new category name...");
 		result.setStyle("-fx-prompt-text-fill: gray;");
-		newBuyerName.bind(result.textProperty());
-		result.setMinWidth(300);
+		newCategoryName.bind(result.textProperty());
 		return result;
 	}
 
@@ -92,7 +157,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		result.setPromptText("Enter the new buyers name...");
 		result.setStyle("-fx-prompt-text-fill: gray;");
 		newBuyerName.bind(result.textProperty());
-		result.setMinWidth(300);
 		return result;
 	}
 }
+
