@@ -1,13 +1,13 @@
 package team12.fft.model;
 
-import team12.fft.datastore.AbstractReader;
-
 import java.util.ArrayList;
+
+import team12.fft.datastore.AbstractReader;
 
 //Contributing authors: Hayden Lees
 
 
-public class BankTransactionRepo extends TransactionRepo {
+public class BankTransactionRepo extends Repo {
 	private ArrayList<BankTransaction> transactionList;
 	
 	//Contributing authors: Hayden Lees
