@@ -60,4 +60,9 @@ public class BuyerWorker {
 		list.add(b);
 		observableBuyerList.add(b);
 	}
+	//Contributing Author: Ian Millican
+	public static void removeBuyer(Buyer b) {
+		list.remove(b);
+		observableBuyerList.remove(b);
+	}
 }

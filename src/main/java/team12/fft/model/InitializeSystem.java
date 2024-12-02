@@ -27,12 +27,12 @@ public class InitializeSystem {
 //		} catch (Exception e) {
 //			e.printStackTrace();
 //		}
-//		try {
-//			ObjectReader<Category> categoryReader = new ObjectReader<Category>("CategoryObjects.obj");
-//			CategoryWorker.readIn(categoryReader);
-//			categoryReader.close();
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//		}
+		try {
+			ObjectReader<Category> categoryReader = new ObjectReader<Category>("CategoryObjects.obj");
+			CategoryWorker.readIn(categoryReader);
+			categoryReader.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

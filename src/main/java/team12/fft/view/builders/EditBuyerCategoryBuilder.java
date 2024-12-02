@@ -26,10 +26,12 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	private ListView<Buyer> buyerList = new ListView<Buyer>(BuyerWorker.getObservableList());
 	private ListView<Category> categoryList = new ListView<Category>(FXCollections.observableArrayList(CategoryWorker.getList()));
 	private SimpleStringProperty newBuyerName = new SimpleStringProperty("");
+	private SimpleStringProperty editBuyerName = new SimpleStringProperty("");
 	private SimpleStringProperty newCategoryName = new SimpleStringProperty("");
 	private Buyer selectedBuyer;
 	private Category selectedCategory;
 	private TextField newBuyerField;
+	private TextField editBuyerField;
 	
 	public EditBuyerCategoryBuilder(Stage stage) {
 		categoryList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue)->{
@@ -49,17 +51,41 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		result.getChildren().add(topRow());
 		result.getChildren().add(secondRow());
 		result.getChildren().add(bothLists());
-		result.getChildren().add(editBuyerTextField());
+		result.getChildren().add(editBuyerTextFieldRow());
 		result.getChildren().add(bottomButtons());
 		
 		return result;
 	}
 
-	private Node editBuyerTextField() {
+	private Node editBuyerTextFieldRow() {
+		HBox result = new HBox();
+		Region editBuyer = (Region) editBuyer();
+		editBuyer.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.getChildren().add(editBuyer);
+		Region removeBuyer = (Region) removeBuyer();
+		removeBuyer.prefWidthProperty().bind(result.widthProperty().divide(2));
+		result.getChildren().add(removeBuyer);
+		result.setPadding(new Insets(10,10,10,10));
+		result.setSpacing(10);
+		return result;
+	}
+	
+	private Node removeBuyer() {
+		Button result = new Button("Remove Selected Buyer");
+		result.setOnAction(e->{
+			if(selectedBuyer != null) {
+				BuyerWorker.removeBuyer(selectedBuyer);
+			}
+		});
+		return result;
+	}
+
+	private Node editBuyer() {
 		TextField result = new TextField();
 		result.setPromptText("Enter the new name for the selected Buyer...");
 		result.setStyle("-fx-prompt-text-fill: gray;");
-		newBuyerName.bind(result.textProperty());
+		editBuyerName.bind(result.textProperty());
+		editBuyerField = result;
 		return result;
 	}
 
@@ -88,7 +114,24 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 
 	private Node newNameButton() {
 		Button result = new Button("Change Buyer Name");
-		result.setOnAction(e->{selectedBuyer.setName(newBuyerName.getValue());});
+		result.setOnAction(e->{
+			String buyerName = editBuyerName.getValue();
+	        if (buyerName != null && !buyerName.trim().isEmpty()) {
+	        	Buyer selected = buyerList.getSelectionModel().getSelectedItem();
+	        	if(selected != null) {
+	        		selected.setName(buyerName);
+	        		System.out.println("Buyer renamed to: " + buyerName);
+	            
+	        		// Reset the TextField and the SimpleStringProperty
+	        		editBuyerField.setText("");
+	        		buyerList.refresh();
+	        	} else {
+	        		System.out.println("No buyer selected.");
+	        	}
+	        } else {
+	            System.out.println("Error: New Buyer name is empty.");
+	        }
+		});
 		return result;
 	}
 
@@ -148,8 +191,16 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	private Node newBuyerButton() {
 		Button result = new Button("Create New Buyer");
 		result.setOnAction(e->{
-			EditBuyerCategoryController.createNewBuyer(newBuyerName.getValue());
-			newBuyerField.setText("");
+			String buyerName = newBuyerName.getValue();
+	        if (buyerName != null && !buyerName.trim().isEmpty()) {
+	            EditBuyerCategoryController.createNewBuyer(buyerName);
+	            System.out.println("Buyer added: " + buyerName);
+	            
+	            // Reset the TextField and the SimpleStringProperty
+	            newBuyerField.setText("");
+	        } else {
+	            System.out.println("Error: Buyer name is empty.");
+	        }
 		});
 		return result;
 	}
