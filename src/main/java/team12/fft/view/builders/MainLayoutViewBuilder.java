@@ -9,6 +9,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import javafx.util.Builder;
+import team12.fft.model.BankTransactionRepo;
 import team12.fft.view.controllers.AssignTransactionController;
 import team12.fft.view.controllers.BankTransactionController;
 import team12.fft.view.controllers.EditBuyerCategoryController;
@@ -47,10 +48,24 @@ public class MainLayoutViewBuilder implements Builder<Region>{
 			});
 			break;
 		case 2:
-			//Phuntsho Can you do this one? Mine is done above and yours should be similar
 			result.setOnAction(e -> {
-				System.out.println("This will allow us to upload bank statements.");
-			});
+		        try {
+		  
+		            BankTransactionViewBuilder viewBuilder = new BankTransactionViewBuilder(stage);
+
+		            
+		            BankTransactionRepo transactionRepo = new BankTransactionRepo(null);
+		            BankTransactionController controller = new BankTransactionController(viewBuilder, transactionRepo);
+
+		            // Build the view and set it as the new scene
+		            Scene uploadScene = new Scene(viewBuilder.build(), 600, 400);
+		            stage.setScene(uploadScene);
+		            stage.setTitle("Upload Bank Statement");
+		        } catch (Exception ex) {
+		            ex.printStackTrace();
+		            System.out.println("Failed to initialize the Upload Bank Statement page.");
+		        }
+		    });
 			break;
 		case 3:
 			// Do later

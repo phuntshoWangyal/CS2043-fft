@@ -1,115 +1,123 @@
-package team12.fft.view.controllers;
-
+import javafx.stage.FileChooser;
 import team12.fft.datastore.CsvReader;
 import team12.fft.datastore.CsvWriter;
 import team12.fft.datastore.ObjectWriter;
-import team12.fft.model.BankTransaction;
 import team12.fft.model.BankTransactionRepo;
-import team12.fft.view.builders.BankTransactionView;
+import team12.fft.view.builders.BankTransactionViewBuilder;
 
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.ObjectOutputStream;
-import java.util.ArrayList;
 
-//Contributing author Phuntsho Wangyal Galay
+// Contributing author: Phuntsho Wangyal Galay
 public class BankTransactionController {
-    private BankTransactionView view;
-    private ArrayList<BankTransaction> transactions;
+    private final BankTransactionViewBuilder viewBuilder; // View Builder to create UI components
+    private final BankTransactionRepo transactionRepo; // Central repository for transactions
 
-    public BankTransactionController(BankTransactionView view, ArrayList<BankTransaction> transactions) {
-        this.view = view;
-        this.transactions = transactions != null ? transactions : new ArrayList<>();
+    public BankTransactionController(BankTransactionViewBuilder viewBuilder, BankTransactionRepo transactionRepo) {
+        this.viewBuilder = viewBuilder;
+        this.transactionRepo = transactionRepo;
 
-        // Add button event listeners
-        this.view.addUploadButtonListener(this::handleUpload);
-        this.view.addSaveButtonListener(this::handleSave);
+      
+        addEventListeners();
+    }
+
+    private void addEventListeners() {
+        viewBuilder.addUploadButtonListener(this::handleUpload);
+//        viewBuilder.addSaveButtonListener(this::handleSave);
     }
 
     private void handleUpload() {
-        File file = view.showFileChooser("Select CSV File", false);
+    File selectedFile = showFileChooser("Select CSV File", false);
 
-        if (file != null) {
-            try {
-                // Use CsvReader and BankTransactionRepo to load transactions
-                CsvReader reader = new CsvReader(file.getAbsolutePath());
-                BankTransactionRepo repo = new BankTransactionRepo(reader);
-                repo.load(); // Load transactions into the repository
+    if (selectedFile != null) {
+        try {
+           
+            CsvReader reader = new CsvReader(selectedFile.getAbsolutePath());
+            BankTransactionRepo transactionRepo = new BankTransactionRepo(reader);
+            transactionRepo.load();
 
-                // Update transactions list
-                transactions.clear();
-                transactions.addAll(repo.getList());
-                
-                //to check
-                System.out.println("Number of transactions: " + transactions.size());
-                for (BankTransaction transaction : transactions) {
-                    System.out.println(transaction); // Ensure this outputs the correct transaction data
-                }
+            // // Log transactions 
+            // System.out.println("Number of transactions: " + transactionRepo.getList().size());
+            // transactionRepo.getList().forEach(System.out::println);
 
-                
-                view.updateStatus("CSV file loaded successfully.");
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                view.updateStatus("Error loading CSV file: " + ex.getMessage());
-            }
-        } else {
-            view.updateStatus("No file selected.");
+            viewBuilder.updateStatus("CSV file loaded successfully.");
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            viewBuilder.updateStatus("Error loading CSV file: " + ex.getMessage());
         }
+    } else {
+        viewBuilder.updateStatus("No file selected.");
     }
+}
+
 
     private void handleSave() {
-        File file = view.showFileChooser("Save Transactions", true);
+        File selectedFile = showFileChooser("Save Transactions", true);
 
-        if (file != null) {
-            String filepath = file.getAbsolutePath();
+        if (selectedFile != null) {
+            String filepath = selectedFile.getAbsolutePath();
+
             try {
                 if (filepath.endsWith(".csv")) {
-                    // Save as CSV
-                    CsvWriter csvWriter = new CsvWriter(filepath);
-                    if (csvWriter.open()) {
-                      
-                        csvWriter.writeLine("Date,Description,Credit,Debit,Balance");
-
-                 
-                        for (BankTransaction transaction : transactions) {
-                            String line = String.format("%s,%s,%s,%s,%s",
-                                    transaction.getDate(),
-                                    transaction.getDescription(),
-                                    transaction.getCredit() != null ? transaction.getCredit().toString() : "",
-                                    transaction.getDebit() != null ? transaction.getDebit().toString() : "",
-                                    transaction.getBalance() != null ? transaction.getBalance().toString() : "");
-                            csvWriter.writeLine(line);
-                        }
-                        csvWriter.close();
-                        view.updateStatus("Transactions saved to CSV successfully.");
-                    } else {
-                        view.updateStatus("Failed to open CSV file for writing.");
-                    }
+                    saveAsCsv(filepath);
                 } else if (filepath.endsWith(".obj")) {
-                    // Save as Object File
-                    String directory = file.getParent() + File.separator;
-                    String filename = file.getName().replace(".obj", "");
-
-                    ObjectWriter<ArrayList<BankTransaction>> objectWriter = new ObjectWriter<>(directory, filename);
-                    objectWriter.writeThis(transactions); // Serialize the entire transactions list
-                    objectWriter.close();
-
-                    view.updateStatus("Transactions saved to object file successfully.");
+                    saveAsObjectFile(filepath);
                 } else {
-                    view.updateStatus("Unsupported file type. Use .csv or .obj.");
+                    viewBuilder.updateStatus("Unsupported file type. Use .csv or .obj.");
                 }
             } catch (Exception ex) {
                 ex.printStackTrace();
-                view.updateStatus("Error saving transactions: " + ex.getMessage());
+                viewBuilder.updateStatus("Error saving transactions: " + ex.getMessage());
             }
         } else {
-            view.updateStatus("No file selected.");
+            viewBuilder.updateStatus("No file selected.");
         }
     }
 
+    private void saveAsCsv(String filepath) throws Exception {
+        CsvWriter csvWriter = new CsvWriter(filepath);
 
+        if (csvWriter.open()) {
+            csvWriter.writeLine("Date,Description,Credit,Debit,Balance");
 
+            for (var transaction : transactionRepo.getList()) {
+                String line = String.format("%s,%s,%s,%s,%s",
+                        transaction.getDate(),
+                        transaction.getDescription(),
+                        transaction.getCredit() != null ? transaction.getCredit().toString() : "",
+                        transaction.getDebit() != null ? transaction.getDebit().toString() : "",
+                        transaction.getBalance() != null ? transaction.getBalance().toString() : ""
+                );
+                csvWriter.writeLine(line);
+            }
 
+            csvWriter.close();
+            viewBuilder.updateStatus("Transactions saved to CSV successfully.");
+        } else {
+            viewBuilder.updateStatus("Failed to open CSV file for writing.");
+        }
+    }
 
+    private void saveAsObjectFile(String filepath) throws Exception {
+        String directory = new File(filepath).getParent() + File.separator;
+        String filename = new File(filepath).getName().replace(".obj", "");
 
+        ObjectWriter<Object> objectWriter = new ObjectWriter<>(directory, filename);
+        objectWriter.writeThis(transactionRepo.getList());
+        objectWriter.close();
+
+        viewBuilder.updateStatus("Transactions saved to object file successfully.");
+    }
+
+    private File showFileChooser(String title, boolean save) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle(title);
+
+        // Add file extension filters
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("CSV Files", "*.csv"),
+                new FileChooser.ExtensionFilter("Object Files", "*.obj")
+        );
+
+        return save ? fileChooser.showSaveDialog(viewBuilder.getStage()) : fileChooser.showOpenDialog(viewBuilder.getStage());
+    }
 }
