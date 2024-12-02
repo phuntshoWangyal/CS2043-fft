@@ -47,14 +47,14 @@ public class StoredTransactionWorker {
 		switch (getFlags) {
 		case 1: //StoredTransactions with Unassigned buyer
 			for (StoredTransaction t : list) {
-				if (t.hasBuyer()) {
+				if (!t.hasBuyer()) {
 					ret.add(t);
 				}
 			}
 			return ret;
 		case 2: //StoredTransactions with Unassigned category
 			for (StoredTransaction t : list) {
-				if (t.hasCategory()) {
+				if (!t.hasCategory()) {
 					ret.add(t);
 				}
 			}
@@ -73,6 +73,13 @@ public class StoredTransactionWorker {
 	//Contributing authors: Hayden Lees
 	public static boolean getStatus() {
 		return upToDate;
+	}
+	
+	//Contributing Author: Ian Millican
+	public static void assign(ArrayList<StoredTransaction> listIn, Buyer b) {
+		for(StoredTransaction t: listIn) {
+			t.setBuyer(b);
+		}
 	}
 
 }
