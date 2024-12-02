@@ -121,9 +121,6 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	        	Buyer selected = buyerList.getSelectionModel().getSelectedItem();
 	        	if(selected != null) {
 	        		selected.setName(buyerName);
-	        		System.out.println("Buyer renamed to: " + buyerName);
-	            
-	        		// Reset the TextField and the SimpleStringProperty
 	        		editBuyerField.setText("");
 	        		buyerList.refresh();
 	        	} else {
@@ -154,8 +151,6 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	        String newCategoryNameValue = newCategoryName.getValue();
 	        if (selectedCategory != null && newCategoryNameValue != null && !newCategoryNameValue.trim().isEmpty()) {
 	            selectedCategory.setTitle(newCategoryNameValue);
-	            System.out.println("Category renamed to: " + newCategoryNameValue);
-	            // Reset the TextField and the SimpleStringProperty
 	            newCategoryField.setText("");
 	            categoryList.refresh();
 	        } else {
@@ -194,6 +189,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		result.setPromptText("Enter the new category name...");
 		result.setStyle("-fx-prompt-text-fill: gray;");
 		newCategoryName.bind(result.textProperty());
+		newCategoryField = result;
 		return result;
 	}
 
@@ -203,9 +199,6 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 			String buyerName = newBuyerName.getValue();
 	        if (buyerName != null && !buyerName.trim().isEmpty()) {
 	            EditBuyerCategoryController.createNewBuyer(buyerName);
-	            System.out.println("Buyer added: " + buyerName);
-	            
-	            // Reset the TextField and the SimpleStringProperty
 	            newBuyerField.setText("");
 	        } else {
 	            System.out.println("Error: Buyer name is empty.");
