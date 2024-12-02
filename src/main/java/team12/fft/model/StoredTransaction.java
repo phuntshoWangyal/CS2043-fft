@@ -43,6 +43,25 @@ public class StoredTransaction extends Transaction {
 		return value;
 	}
 	
+	public Money getCredit() {
+		if (value.getVal() < 0) {
+			return null;
+		}
+		else {
+			return value;
+		}
+	}
+	
+	public Money getDebit() {
+		if (value.getVal() > 0) {
+			return null;
+		}
+		else {
+			String val = String.format("%f", -1*value.getVal());
+			return new Money(val);
+		}
+	}
+	
 	//Contributing authors: Hayden Lees
 	public Buyer getBuyer() {
 		return buyer;
@@ -62,14 +81,6 @@ public class StoredTransaction extends Transaction {
 	//Update to the misc category when implemented.
 	public boolean hasCategory() {
 		return (category != null);
-	}
-	
-	//Contributing authors: Hayden Lees
-	//Figure out how to sort by properties
-	@Override
-	public int compareTo(Transaction other) {
-		return 0;
-		//TO DO LATER
 	}
 	
 	// Contributing Author Ian Millican

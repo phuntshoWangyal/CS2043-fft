@@ -1,10 +1,11 @@
 package team12.fft.model;
-
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 //Contributing authors are Ian Millican and Phuntsho Wangyal Galay
-public class Money implements Comparable<Money> {
+public class Money implements Comparable<Money>, Serializable {
 	
+	private static final long serialVersionUID = 7436432321728283560L;
 	private BigDecimal value;
 	
 	public Money(String valIn) {

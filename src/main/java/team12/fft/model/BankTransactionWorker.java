@@ -2,10 +2,13 @@ package team12.fft.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
+
 import team12.fft.datastore.ObjectReader;
 import team12.fft.datastore.ObjectWriter;
 
 //Contributing authors: Hayden Lees
+//For reading to show to user in gui form NOT FOR CONVERSION
+//Any read BankTransaction has already be converted.
 public class BankTransactionWorker {
 	private static ArrayList<BankTransaction> list = new ArrayList<BankTransaction>();
 	private static boolean wasStarted = false;
@@ -16,8 +19,9 @@ public class BankTransactionWorker {
 		if (wasStarted) {return;}
 		try {
 			while(true) {
-				list.add(reader.getNext());
-				BankTransaction.incrementNextID();
+				BankTransaction newBT = reader.getNext();
+				list.add(newBT);
+				Transaction.changeNextID(newBT.getID());
 			}
 		} catch (IOException e) { //expected
 			wasStarted = true;

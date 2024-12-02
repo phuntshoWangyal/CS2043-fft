@@ -55,10 +55,15 @@ public class Category implements Serializable{
 		return keywords;
 	}
 	
+	public static HashMap<String, Integer> getAllKeywords() {
+		return usedKeywords;
+	}
+	
 	//Contributing authors: Hayden Lees
 	public String getTitle() {
 		return categoryTitle;
 	}
+
 	@Override
 	public String toString() {
 		return String.format("%s: %s", categoryTitle, keywords);
@@ -71,5 +76,8 @@ public class Category implements Serializable{
 	public void setTitle(String newTitle) {
 		categoryTitle = newTitle;
 	}
-	
+
+	public static void changeNextID(int newID) {
+		nextID = (newID > nextID) ? newID + 1: nextID;
+	}
 }
