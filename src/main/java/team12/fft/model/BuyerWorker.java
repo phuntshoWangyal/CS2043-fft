@@ -22,7 +22,7 @@ public class BuyerWorker {
 				Buyer next = reader.getNext();
 				list.add(next);
 				observableBuyerList.add(next);
-				Buyer.incrementNextID();
+				Buyer.changeNextID(next.getID());
 			}
 		} catch (IOException e) {
 			wasStarted = true;

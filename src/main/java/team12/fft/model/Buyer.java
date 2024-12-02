@@ -15,16 +15,24 @@ public class Buyer implements Serializable {
 		buyerID = nextID;
 		nextID++;
 	}
-	public int getID() {return buyerID;}
+	
+	public int getID() {
+		return buyerID;
+	}
+	
+	public String getName() {
+		return name;
+	}
+	
 	@Override
 	public String toString() {
 		return name;
 	}
-	public static void incrementNextID() {
-		nextID++;
+	
+	public static void changeNextID(int newID) {
+		nextID = (newID > nextID) ? newID + 1: nextID;
 	}
 	public void setName(String newName) {
 		name = newName;
 	}
-	
 }

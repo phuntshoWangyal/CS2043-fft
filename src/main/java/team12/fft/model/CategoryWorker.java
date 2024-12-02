@@ -22,7 +22,7 @@ public class CategoryWorker {
 				Category next = reader.getNext();
 				list.add(next);
 				observableCategoryList.add(next);
-				Category.incrementNextID();
+				Category.changeNextID(next.getID());
 			}
 		} catch (IOException e) { //expected when the while reaches end of file
 			wasStarted = true;
@@ -45,22 +45,6 @@ public class CategoryWorker {
 	
 	//Contributing authors: Hayden Lees
 	public static ArrayList<Category> getList() {
-//		ArrayList<String> key1 = new ArrayList<>();
-//		key1.add("Key1");
-//		key1.add("Key2");
-//		key1.add("Key3");
-//		key1.add("Key4");
-//		ArrayList<String> key2 = new ArrayList<>();
-//		key2.add("Key12");
-//		key2.add("Key22");
-//		key2.add("Key32");
-//		key2.add("Key42");
-//		try {
-//			list.add(new Category(key1,"Cat1"));
-//			list.add(new Category(key2,"Cat2"));
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//		}
 		return list;
 	}
 	//Contributing Author: Ian Millican

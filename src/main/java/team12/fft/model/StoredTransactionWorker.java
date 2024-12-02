@@ -2,6 +2,7 @@ package team12.fft.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
+
 import team12.fft.datastore.ObjectReader;
 import team12.fft.datastore.ObjectWriter;
 
@@ -17,8 +18,9 @@ public class StoredTransactionWorker {
 		if (wasStarted) {return;}
 		try {
 			while(true) {
-				list.add(reader.getNext());
-				StoredTransaction.incrementNextID();
+				StoredTransaction newST = reader.getNext();
+				list.add(newST);
+				Transaction.changeNextID(newST.getID());
 			}
 		} catch (IOException e) { //expected
 			wasStarted = true;
@@ -67,6 +69,13 @@ public class StoredTransactionWorker {
 	//Contributing authors: Hayden Lees
 	public static void addToList(StoredTransaction newTransaction) {
 		list.add(newTransaction);
+		upToDate  = false;
+	}
+	
+	public static void addToList(ArrayList<StoredTransaction> newTransactions) {
+		for (StoredTransaction newT : newTransactions) {
+			list.add(newT);			
+		}
 		upToDate  = false;
 	}
 	

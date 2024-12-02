@@ -1,9 +1,7 @@
 package team12.fft.model;
 
-import java.io.Serializable;
-
 //Contributing authors are Ian Millican and Phuntsho Wangyal Galay.
-public class BankTransaction extends Transaction implements Serializable {
+public class BankTransaction extends Transaction {
 	
 	private static final long serialVersionUID = -2353467435673145728L;
 	private Money debit;
@@ -20,10 +18,13 @@ public class BankTransaction extends Transaction implements Serializable {
 	public Money getDebit() {
 		return debit;
 	}
+	
 	public Money getCredit() {
 		return credit;
 	}
+	
 	public Money getBalance() {
 		return balance;
 	}
+	
 }
