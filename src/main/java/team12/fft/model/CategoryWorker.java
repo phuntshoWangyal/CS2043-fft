@@ -22,12 +22,10 @@ public class CategoryWorker {
 				Category next = reader.getNext();
 				list.add(next);
 				observableCategoryList.add(next);
-				System.out.println(next);
 				Category.incrementNextID();
 			}
 		} catch (IOException e) { //expected when the while reaches end of file
 			wasStarted = true;
-			System.out.println("Test");
 			return;
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();

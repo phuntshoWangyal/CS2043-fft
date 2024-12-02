@@ -1,5 +1,5 @@
 
-package .team12.fft.model;
+package team12.fft.model;
 
 import team12.fft.datastore.AbstractReader;
 
