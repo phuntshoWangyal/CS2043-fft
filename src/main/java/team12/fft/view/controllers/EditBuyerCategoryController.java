@@ -16,6 +16,6 @@ public class EditBuyerCategoryController {
 		return builder.build();
 	}
 	public static void createNewBuyer(String name) {
-		BuyerWorker.getList().add(new Buyer(name));
+		BuyerWorker.addBuyer(new Buyer(name));
 	}
 }

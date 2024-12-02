@@ -2,6 +2,7 @@ package team12.fft.model;
 
 import java.io.Serializable;
 
+//Contributing Author: Ian Millican
 public class Buyer implements Serializable {
 	
 	private static final long serialVersionUID = -7893858115430231964L;

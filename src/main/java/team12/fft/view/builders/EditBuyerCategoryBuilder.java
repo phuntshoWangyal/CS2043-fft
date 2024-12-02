@@ -23,12 +23,13 @@ import team12.fft.view.controllers.MainLayoutController;
 public class EditBuyerCategoryBuilder implements Builder<Region>{
 	
 	private Stage stage;
-	private ListView<Buyer> buyerList = new ListView<Buyer>(FXCollections.observableArrayList(BuyerWorker.getList()));
+	private ListView<Buyer> buyerList = new ListView<Buyer>(BuyerWorker.getObservableList());
 	private ListView<Category> categoryList = new ListView<Category>(FXCollections.observableArrayList(CategoryWorker.getList()));
 	private SimpleStringProperty newBuyerName = new SimpleStringProperty("");
 	private SimpleStringProperty newCategoryName = new SimpleStringProperty("");
 	private Buyer selectedBuyer;
 	private Category selectedCategory;
+	private TextField newBuyerField;
 	
 	public EditBuyerCategoryBuilder(Stage stage) {
 		categoryList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue)->{
@@ -148,6 +149,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		Button result = new Button("Create New Buyer");
 		result.setOnAction(e->{
 			EditBuyerCategoryController.createNewBuyer(newBuyerName.getValue());
+			newBuyerField.setText("");
 		});
 		return result;
 	}
@@ -157,6 +159,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 		result.setPromptText("Enter the new buyers name...");
 		result.setStyle("-fx-prompt-text-fill: gray;");
 		newBuyerName.bind(result.textProperty());
+		newBuyerField = result;
 		return result;
 	}
 }
