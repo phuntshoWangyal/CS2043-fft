@@ -26,5 +26,4 @@ public class BankTransaction extends Transaction implements Serializable {
 	public Money getBalance() {
 		return balance;
 	}
-	
 }
