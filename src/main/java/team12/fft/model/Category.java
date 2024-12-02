@@ -59,7 +59,7 @@ public class Category implements Serializable{
 	public String getTitle() {
 		return categoryTitle;
 	}
-	
+	@Override
 	public String toString() {
 		return String.format("%s: %s", categoryTitle, keywords);
 	}

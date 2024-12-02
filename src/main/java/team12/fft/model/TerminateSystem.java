@@ -26,7 +26,7 @@ public class TerminateSystem {
 //			e.printStackTrace();
 //		}
 		try {
-			ObjectWriter<Category> writer = new ObjectWriter<Category>("", "StoredTransactionObjects");
+			ObjectWriter<Category> writer = new ObjectWriter<Category>("", "CategoryObjects");
 			CategoryWorker.writeOut(writer);
 			writer.close();
 		} catch (Exception e) {

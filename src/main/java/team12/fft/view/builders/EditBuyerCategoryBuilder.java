@@ -24,7 +24,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	
 	private Stage stage;
 	private ListView<Buyer> buyerList = new ListView<Buyer>(BuyerWorker.getObservableList());
-	private ListView<Category> categoryList = new ListView<Category>(FXCollections.observableArrayList(CategoryWorker.getList()));
+	private ListView<Category> categoryList = new ListView<Category>(CategoryWorker.getObservableList());
 	private SimpleStringProperty newBuyerName = new SimpleStringProperty("");
 	private SimpleStringProperty editBuyerName = new SimpleStringProperty("");
 	private SimpleStringProperty newCategoryName = new SimpleStringProperty("");
@@ -32,6 +32,7 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 	private Category selectedCategory;
 	private TextField newBuyerField;
 	private TextField editBuyerField;
+	private TextField newCategoryField;
 	
 	public EditBuyerCategoryBuilder(Stage stage) {
 		categoryList.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue)->{
@@ -149,10 +150,18 @@ public class EditBuyerCategoryBuilder implements Builder<Region>{
 
 	private Node changeCategoryNameButton() {
 		Button result = new Button("Change Category Name");
-		result.setOnAction(e->{
-			selectedCategory = categoryList.getSelectionModel().getSelectedItem();
-			selectedCategory.setTitle(newCategoryName.getValue());
-		});
+		result.setOnAction(e -> {
+	        String newCategoryNameValue = newCategoryName.getValue();
+	        if (selectedCategory != null && newCategoryNameValue != null && !newCategoryNameValue.trim().isEmpty()) {
+	            selectedCategory.setTitle(newCategoryNameValue);
+	            System.out.println("Category renamed to: " + newCategoryNameValue);
+	            // Reset the TextField and the SimpleStringProperty
+	            newCategoryField.setText("");
+	            categoryList.refresh();
+	        } else {
+	            System.out.println("Error: No category selected or invalid name.");
+	        }
+	    });
 		return result;
 	}
 
